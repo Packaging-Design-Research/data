@@ -1,0 +1,13 @@
+candidate,task,stage,condition,passed,failed,total,record_type,original_candidate_image_included,item_level_checks_included
+N47-v2,qinglan,round_3,basic_local_editing,13,2,15,author_confirmed_summary,no,no
+N19-v2,qinglan,round_3,full_preservation_checklist,14,1,15,author_confirmed_summary,no,no
+N95-v2,qinglan,round_3,relation_constrained_method,15,0,15,author_confirmed_summary,no,no
+P45-v2,cereal_biscuit,round_2_parallel,basic_local_editing,17,1,18,author_confirmed_summary,no,no
+P49-v2,cereal_biscuit,round_2_parallel,full_preservation_checklist,17,1,18,author_confirmed_summary,no,no
+P71-v2,cereal_biscuit,round_2_parallel,relation_constrained_method,18,0,18,author_confirmed_summary,no,no
+P66-v2,city_postcard,round_2,basic_local_editing,16,1,17,author_confirmed_summary,no,no
+P37-v2,city_postcard,round_2,full_preservation_checklist,17,0,17,author_confirmed_summary,no,no
+P19-v2,city_postcard,round_2,relation_constrained_method,17,0,17,author_confirmed_summary,no,no
+Q18-v2,cereal_biscuit,round_3_continuation,basic_local_editing,17,1,18,author_confirmed_summary,no,no
+Q62-v2,cereal_biscuit,round_3_continuation,full_preservation_checklist,17,1,18,author_confirmed_summary,no,no
+Q85-v2,cereal_biscuit,round_3_continuation,relation_constrained_method,18,0,18,author_confirmed_summary,no,no
