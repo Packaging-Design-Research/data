@@ -1,7 +1,0 @@
-candidate,round,left_px,right_px,top_px,bottom_px,center_pass,size_pass,source
-P45,1,1203/11,10716/29,30019/43,145968/187,True,False,local repeat measurement
-P49,1,5734/45,12659/32,133709/192,150269/193,False,False,local repeat measurement
-P71,1,4331/34,5455/14,138964/201,14697/19,True,False,local repeat measurement
-Q18-v2,3,128.25,389.75,694.25,776.50,True,False,author-confirmed measurement
-Q62-v2,3,129.25,389.50,696.875,778.875,True,False,author-confirmed measurement
-Q85-v2,3,129.5,389.5,691.0,773.0,True,True,author-confirmed measurement and exact unrounded dimensions
