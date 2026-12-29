@@ -1,0 +1,239 @@
+{
+  "schema": "task-package-v1",
+  "example_note": "格式样例：由既有归档案例导出；真实使用时在生成前填写冻结信息并由责任人确认",
+  "task_label": "山茶纹样密度",
+  "freeze": {
+    "frozen_at": "示例：生成前填写（ISO时间）",
+    "frozen_by": "示例：责任人编号",
+    "version": "v1"
+  },
+  "comparison_basis": {
+    "note": "比较基准身份在会话初始化时以AssetIdentity传入；此处记录其说明",
+    "ref_key": "03-D"
+  },
+  "nodes": {
+    "back_pattern": [
+      "density",
+      "flower_containment"
+    ],
+    "back_panel": [
+      "boundary"
+    ],
+    "package": [
+      "geometry"
+    ],
+    "brand": [
+      "content",
+      "position"
+    ],
+    "pattern": [
+      "style"
+    ],
+    "main_flower": [
+      "position"
+    ],
+    "fold": [
+      "crossing_content"
+    ],
+    "tail_pattern": [
+      "continuation"
+    ]
+  },
+  "clauses": {
+    "geometry": {
+      "id": "geometry",
+      "text": "完整保留参考图的包装平铺外形、每道折线、面板顺序和宽度比例、折边、粘接边、原有全部文案及其对应面，按原画面长宽比例展现所有外边缘。",
+      "keys": [
+        [
+          "brand",
+          "content"
+        ],
+        [
+          "package",
+          "geometry"
+        ]
+      ],
+      "source": {
+        "type": "archive",
+        "path": "manuscript/working-v11/supplement-S1/prompts/03-D.txt"
+      },
+      "criterion": {
+        "reference_basis": "S1中03-D的唯一编辑参考图；路径为manuscript/working-v11/supplement-S1/references/F51F1A4994670FBE/IG-B03-R1-03_proof.png；方向与位置依据当前条目原句，由外部观察核查",
+        "requirements": [
+          "对照指定参考图，全部外边界及面板折线保持",
+          "对照指定参考图，原有文字及其对应面保持"
+        ]
+      }
+    },
+    "main_position": {
+      "id": "main_position",
+      "text": "主花、实色枝叶、品牌字、规格原位保持，原有淡灰绿色山茶线描风格保持。",
+      "keys": [
+        [
+          "brand",
+          "position"
+        ],
+        [
+          "main_flower",
+          "position"
+        ],
+        [
+          "pattern",
+          "style"
+        ]
+      ],
+      "source": {
+        "type": "archive",
+        "path": "manuscript/working-v11/supplement-S1/prompts/03-D.txt"
+      },
+      "criterion": {
+        "reference_basis": "S1中03-D的唯一编辑参考图；路径为manuscript/working-v11/supplement-S1/references/F51F1A4994670FBE/IG-B03-R1-03_proof.png；方向与位置依据当前条目原句，由外部观察核查",
+        "requirements": [
+          "对照指定参考图，主花及实色枝叶原位",
+          "对照指定参考图，品牌字及规格原位",
+          "淡灰绿色山茶线描风格保持"
+        ]
+      }
+    },
+    "target_back_density": {
+      "id": "target_back_density",
+      "text": "背面淡色花叶集中在下部右侧，向中部和左上方逐渐疏开，保留清楚的白底通道；",
+      "keys": [
+        [
+          "back_pattern",
+          "density"
+        ]
+      ],
+      "source": {
+        "type": "archive",
+        "path": "manuscript/working-v11/supplement-S1/prompts/03-D.txt"
+      },
+      "criterion": {
+        "reference_basis": "S1中03-D的唯一编辑参考图；路径为manuscript/working-v11/supplement-S1/references/F51F1A4994670FBE/IG-B03-R1-03_proof.png；方向与位置依据当前条目原句，由外部观察核查",
+        "requirements": [
+          "背面下部右侧形成淡色花叶集中区域",
+          "向中部和左上方逐渐疏开",
+          "白底通道清楚保留"
+        ]
+      }
+    },
+    "flower_containment": {
+      "id": "flower_containment",
+      "text": "每一朵完整的淡色花头处于一个面内，",
+      "keys": [
+        [
+          "back_pattern",
+          "flower_containment"
+        ]
+      ],
+      "source": {
+        "type": "archive",
+        "path": "manuscript/working-v11/supplement-S1/prompts/03-D.txt"
+      },
+      "criterion": {
+        "reference_basis": "S1中03-D的唯一编辑参考图；路径为manuscript/working-v11/supplement-S1/references/F51F1A4994670FBE/IG-B03-R1-03_proof.png；方向与位置依据当前条目原句，由外部观察核查",
+        "requirements": [
+          "完整淡色花头留在单个面板内"
+        ]
+      }
+    },
+    "fold_content": {
+      "id": "fold_content",
+      "text": "折线上只通过细枝或叶线，避免花头被切开。",
+      "keys": [
+        [
+          "fold",
+          "crossing_content"
+        ]
+      ],
+      "source": {
+        "type": "archive",
+        "path": "manuscript/working-v11/supplement-S1/prompts/03-D.txt"
+      },
+      "criterion": {
+        "reference_basis": "S1中03-D的唯一编辑参考图；路径为manuscript/working-v11/supplement-S1/references/F51F1A4994670FBE/IG-B03-R1-03_proof.png；方向与位置依据当前条目原句，由外部观察核查",
+        "requirements": [
+          "折线上仅通过细枝或叶线",
+          "折线不切开完整花头"
+        ]
+      }
+    },
+    "tail_continuation": {
+      "id": "tail_continuation",
+      "text": "尾侧面的叶线承接背面。",
+      "keys": [
+        [
+          "tail_pattern",
+          "continuation"
+        ]
+      ],
+      "source": {
+        "type": "archive",
+        "path": "manuscript/working-v11/supplement-S1/prompts/03-D.txt"
+      },
+      "criterion": {
+        "reference_basis": "S1中03-D的唯一编辑参考图；路径为manuscript/working-v11/supplement-S1/references/F51F1A4994670FBE/IG-B03-R1-03_proof.png；方向与位置依据当前条目原句，由外部观察核查",
+        "requirements": [
+          "尾侧叶线与背面叶线形成接续"
+        ]
+      }
+    }
+  },
+  "targets": {
+    "back_pattern.density": "target_back_density"
+  },
+  "fixed": [
+    "geometry"
+  ],
+  "keep": [
+    "main_position"
+  ],
+  "relations": [
+    {
+      "id": "within_panel",
+      "subject": "back_pattern",
+      "kind": "contained_by",
+      "object": "back_panel",
+      "dependencies": [
+        [
+          "back_pattern",
+          "density"
+        ]
+      ],
+      "checks": [
+        "flower_containment"
+      ]
+    },
+    {
+      "id": "cross_fold",
+      "subject": "back_pattern",
+      "kind": "crosses",
+      "object": "fold",
+      "dependencies": [
+        [
+          "back_pattern",
+          "density"
+        ]
+      ],
+      "checks": [
+        "fold_content"
+      ]
+    },
+    {
+      "id": "joins_tail",
+      "subject": "back_pattern",
+      "kind": "continues",
+      "object": "tail_pattern",
+      "dependencies": [
+        [
+          "back_pattern",
+          "density"
+        ]
+      ],
+      "checks": [
+        "tail_continuation"
+      ]
+    }
+  ],
+  "context": []
+}

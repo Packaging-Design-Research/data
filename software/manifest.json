@@ -1,0 +1,72 @@
+{
+  "seed": 20261016,
+  "permutations_per_scope": 32,
+  "task_inputs": [
+    {
+      "copy": "inputs/F01_A.json",
+      "sha256": "189E863E13777322745831F5F9F5D7995C045886C872BF4B7A12F9490D3687B5"
+    },
+    {
+      "copy": "inputs/F01_B.json",
+      "sha256": "DC603A8569769665DD6705ECE7F8BA4BB7A03D938C0C6EB790F6CD3EC15C8C12"
+    },
+    {
+      "copy": "inputs/F02_A.json",
+      "sha256": "16ADF175676B402CC30FB48D71C88BB7082D3C205F118724CE26E0DF9533E8D7"
+    },
+    {
+      "copy": "inputs/F02_B.json",
+      "sha256": "B6426687CF15E813A6E17791003CC6C3631A64A972ADA1D77DA9CBCB34429921"
+    },
+    {
+      "copy": "inputs/F03_A.json",
+      "sha256": "CAF6B1E065E36FFD8F7CE5709CE1AEFE3AF8BE42146419AE29382F0680198A6C"
+    },
+    {
+      "copy": "inputs/F03_B.json",
+      "sha256": "2B6766C50235BFD8C70696C90B07C38CAFEA29880DA446D58D3DEE0865EC1F20"
+    }
+  ],
+  "variants": [
+    {
+      "variant": "full",
+      "copy": "code/full/src/revision_workflow.py",
+      "sha256": "E87465F8D12A45FFCE0E789DF67283B6966E2BD9ABECAAEF1DC39FE57213E700"
+    },
+    {
+      "variant": "full",
+      "copy": "code/full/runtime/experiments/constraint_revision_v12/constraint_revision.py",
+      "sha256": "AA985442869A77D9384265DEDE860F22DD82C24B98F7F733F0496C9AA3F55406"
+    },
+    {
+      "variant": "all_relations",
+      "copy": "code/all_relations/src/revision_workflow.py",
+      "sha256": "7DE3ACBEC4A736CF6C063559370CFB166C5905E7A9EDFFEEEE9C1B9E32B0C847"
+    },
+    {
+      "variant": "all_relations",
+      "copy": "code/all_relations/runtime/experiments/constraint_revision_v12/constraint_revision.py",
+      "sha256": "AA985442869A77D9384265DEDE860F22DD82C24B98F7F733F0496C9AA3F55406"
+    },
+    {
+      "variant": "no_scope_guard",
+      "copy": "code/no_scope_guard/src/revision_workflow.py",
+      "sha256": "E87465F8D12A45FFCE0E789DF67283B6966E2BD9ABECAAEF1DC39FE57213E700"
+    },
+    {
+      "variant": "no_scope_guard",
+      "copy": "code/no_scope_guard/runtime/experiments/constraint_revision_v12/constraint_revision.py",
+      "sha256": "939A6C54C4EFE33675792D22EDABCBADEAD2067B1A6460AAED468DB6DBB6D9FB"
+    },
+    {
+      "variant": "no_new_history",
+      "copy": "code/no_new_history/src/revision_workflow.py",
+      "sha256": "E87465F8D12A45FFCE0E789DF67283B6966E2BD9ABECAAEF1DC39FE57213E700"
+    },
+    {
+      "variant": "no_new_history",
+      "copy": "code/no_new_history/runtime/experiments/constraint_revision_v12/constraint_revision.py",
+      "sha256": "544ABBE6097096B8C6BCB48A7AF6ECCA0E0F7C1DC368F64D974BD7EB664F61A3"
+    }
+  ]
+}

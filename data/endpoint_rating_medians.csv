@@ -1,0 +1,16 @@
+candidate,task,condition,round,compositional_order,visual_coherence,information_clarity,edit_satisfaction,record_type
+N62,camellia,basic_local_editing,2,4,4,5,3,author_confirmed_medians
+N26,camellia,full_preservation_checklist,2,4,3.5,5,3,author_confirmed_medians
+N83,camellia,relation_constrained_method,2,5,5,5,4.5,author_confirmed_medians
+N47-v2,qinglan,basic_local_editing,3,3,3,4,3,author_confirmed_medians
+N19-v2,qinglan,full_preservation_checklist,3,5,5,5,4,author_confirmed_medians
+N95-v2,qinglan,relation_constrained_method,3,4.5,4.5,5,4.5,author_confirmed_medians
+P16,plant_soap,basic_local_editing,1,4,4,5,3,author_confirmed_medians
+P43,plant_soap,full_preservation_checklist,1,4,4,5,2,author_confirmed_medians
+P87,plant_soap,relation_constrained_method,1,4,4,5,4,author_confirmed_medians
+Q18-v2,cereal_biscuit,basic_local_editing,3,4,4,5,3.5,individual_scores_available
+Q62-v2,cereal_biscuit,full_preservation_checklist,3,4.5,4,5,4,individual_scores_available
+Q85-v2,cereal_biscuit,relation_constrained_method,3,5,5,5,4.5,individual_scores_available
+P66-v2,city_postcard,basic_local_editing,2,4,4,5,3,author_confirmed_medians
+P37-v2,city_postcard,full_preservation_checklist,2,5,4,5,4,author_confirmed_medians
+P19-v2,city_postcard,relation_constrained_method,2,5,4,5,4,author_confirmed_medians

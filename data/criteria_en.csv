@@ -1,0 +1,87 @@
+task,state,clause,subrequirement,criterion_en
+camellia,A,geometry,1,The outer edges and all panel folds match the reference.
+camellia,A,geometry,2,The original text stays on its original panels.
+camellia,A,main_position,1,The main flower and solid-colored foliage stay in place.
+camellia,A,main_position,2,The brand and product specifications stay in place.
+camellia,A,main_position,3,The pale gray-green Camellia linework is preserved.
+camellia,A,target_back_density,1,Pale floral motifs cluster in the lower right of the back panel.
+camellia,A,target_back_density,2,The motifs thin out toward the center and upper left.
+camellia,A,target_back_density,3,A clear channel of white space remains.
+camellia,A,flower_containment,1,Each complete pale flower head lies on one panel.
+camellia,A,fold_content,1,Only fine stems or leaf lines cross the folds.
+camellia,A,fold_content,2,No fold cuts through a complete flower head.
+camellia,A,tail_continuation,1,Leaf lines on the terminal side continue the back-panel pattern.
+qinglan,A,geometry,1,The outer edges and all panel folds match the reference.
+qinglan,A,geometry,2,The original text stays on its original panels.
+qinglan,A,geometry,3,All text remains in its original position.
+qinglan,A,mountain_style,1,The blue-gray and teal layers are preserved.
+qinglan,A,mountain_style,2,Fine contours follow the terrain.
+qinglan,A,mountain_style,3,Warm orange outlines remain sparse.
+qinglan,A,target_mountain_layout,1,The main peak lies in the specified lower-right area of the front panel (x = 345–470).
+qinglan,A,target_mountain_layout,2,The summit is close to the requested height (y about 475).
+qinglan,A,target_band_path,1,The pale mist band lies in the lower half.
+qinglan,A,target_band_path,2,"The mist links the front, side and back panels."
+qinglan,A,brand_clearance,1,The mountains are lower on the left of the front panel.
+qinglan,A,brand_clearance,2,The brand and product name have clear space around them.
+qinglan,A,fold_continuity,1,The upper and lower edges of the band join across each fold.
+qinglan,A,fold_continuity,2,"One uninterrupted band remains, with no branches."
+qinglan,A,back_endpoint,1,The mist tapers and ends inside the back panel.
+plant_soap,A,geometry,1,"The outer frame, folds and panel geometry match the source."
+plant_soap,A,geometry,2,All text content is unchanged.
+plant_soap,A,geometry,3,All text positions are unchanged.
+plant_soap,A,geometry,4,The visible bounds of the Chinese and English glyphs lie inside the label.
+plant_soap,A,style,1,The off-white background and gray-green linework remain.
+plant_soap,A,style,2,The front flower and foliage retain the source layout.
+plant_soap,A,style,3,Label text remains dark green.
+plant_soap,A,back_position,1,The back flower center is within x = 1000–1060 and y = 690–750.
+plant_soap,A,back_position,2,The back flower head retains its original size.
+plant_soap,A,label_fill,1,"The median RGB values in each of the two blank areas differ from (247, 241, 227) by at most 12 per channel."
+plant_soap,A,label_fill,2,"The label frame, shape and position are unchanged."
+plant_soap,A,flower_panel,1,The whole back flower lies within the back panel (x = 680–1120).
+plant_soap,A,flower_fold,1,No fold intersects a complete flower head.
+plant_soap,A,flower_fold,2,Only fine stems or leaf lines cross folds.
+plant_soap,A,label_contrast,1,All four unrounded sRGB contrast ratios from two text and two background regions are at least 4.5:1.
+plant_soap,A,label_contrast,2,The Chinese and English product names are complete and legible.
+cereal_biscuit,A,geometry,1,"The outer frame, folds and panel geometry are preserved."
+cereal_biscuit,A,geometry,2,The text and its panel assignments are unchanged.
+cereal_biscuit,A,geometry,3,The brand and specifications retain their positions.
+cereal_biscuit,A,style,1,"The geometric shapes retain their sizes, positions and colors."
+cereal_biscuit,A,style,2,"The product-name card retains its size, typeface and shape."
+cereal_biscuit,A,title_position,1,The card center falls within x = 220–260 and y = 731–742.
+cereal_biscuit,A,title_position,2,The Chinese and English names move with the card.
+cereal_biscuit,A,ribbon_path,1,The ribbon retains the horizontal path along the lower edge.
+cereal_biscuit,A,ribbon_path,2,"A single ribbon links the front, first side and back."
+cereal_biscuit,A,title_panel,1,The entire card fits within the front panel (x = 48–480).
+cereal_biscuit,A,title_clearance,1,The card does not obscure the brand or specifications.
+cereal_biscuit,A,title_clearance,2,"The card does not obscure the circle, rectangle or triangle."
+cereal_biscuit,A,ribbon_fold,1,The ribbon joins across both folds and the fold lines stay visible and in place.
+cereal_biscuit,A,ribbon_fold,2,"One unbranched ribbon remains, 12 ± 2 px wide."
+cereal_biscuit,A,ribbon_endpoint,1,The ribbon ends inside the specified back-panel interval (x = 1000–1100).
+cereal_biscuit,A,ribbon_endpoint,2,The ribbon does not enter the terminal side.
+cereal_biscuit,A,card_band_clearance,1,"Visible card and ribbon contours, including strokes and end caps, are at least 8 px apart."
+cereal_biscuit,A,ribbon_shape_clearance,1,"The ribbon clears the outlines of the main shapes by at least 2 px, including strokes."
+city_postcard,A,geometry,1,"The outer frame, folds and panel geometry remain unchanged."
+city_postcard,A,geometry,2,All text and its position remain unchanged.
+city_postcard,A,style,1,"The blue-gray buildings, pale gray ground and warm orange route remain."
+city_postcard,A,style,2,The width and baseline of the front skyline remain unchanged.
+city_postcard,A,style,3,Window shapes are preserved.
+city_postcard,A,skyline_height,1,The top of the tallest front building lies at y = 590–630.
+city_postcard,A,skyline_height,2,The buildings retain distinct heights.
+city_postcard,A,route_path,1,The orange route follows its original horizontal path near the lower edge.
+city_postcard,A,route_path,2,"One route links the front, first side and back panels."
+city_postcard,A,skyline_clearance,1,The buildings do not cover the brand or product name.
+city_postcard,A,skyline_clearance,2,The buildings do not obscure the specifications.
+city_postcard,A,route_fold,1,"The route is continuous at both folds, which remain visible and in place."
+city_postcard,A,route_fold,2,The single unbranched line is 9 ± 1 px wide.
+city_postcard,A,route_endpoint,1,The route ends inside the back panel within x = 1000–1100.
+city_postcard,A,route_endpoint,2,The route does not enter the terminal side.
+city_postcard,A,route_building_clearance,1,"The route clears building silhouettes on all panels by at least 5 px, including strokes."
+city_postcard,A,route_text_clearance,1,The route clears all visible lettering by at least 5 px.
+plant_soap,B,label_fill,1,"The two blank regions each have median RGB within 12 per channel of (217, 182, 111)."
+plant_soap,B,label_fill,2,"The label frame, shape and position are unchanged."
+cereal_biscuit,B,ribbon_path,1,"The front centerline is at y = 674–675 over x = 90–400, then transitions smoothly over x = 400–480. Side and back centerlines are at y = 716–732."
+cereal_biscuit,B,ribbon_path,2,The vertical range is at least 12 px and the curve has no visible corners.
+cereal_biscuit,B,ribbon_path,3,"One ribbon links the front, first side and back."
+city_postcard,B,route_path,1,The route centerline lies within y = 770–790.
+city_postcard,B,route_path,2,"The vertical range is at least 12 px and the curve is smooth, without corners."
+city_postcard,B,route_path,3,"One route links the front, first side and back."

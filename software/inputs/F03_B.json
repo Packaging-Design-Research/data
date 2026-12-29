@@ -1,0 +1,354 @@
+{
+  "schema": "task-package-v1",
+  "task_label": "城市明信片：建筑高度与跨面路线",
+  "freeze": {
+    "frozen_at": "2026-10-13T11:50:33+08:00",
+    "frozen_by": "codex:formal_execution_registration",
+    "version": "prospective-light-formal-v1-predefined-B"
+  },
+  "comparison_basis": {
+    "ref_key": "F03",
+    "note": "三策略共用本工作区新建母图；SVG和PNG由程序编写与导出，非原作者手绘，非历史候选"
+  },
+  "nodes": {
+    "package": [
+      "geometry"
+    ],
+    "text": [
+      "content",
+      "position"
+    ],
+    "pattern": [
+      "style"
+    ],
+    "skyline": [
+      "height",
+      "width",
+      "baseline",
+      "clearance"
+    ],
+    "route": [
+      "path",
+      "continuity",
+      "endpoint",
+      "clearance"
+    ],
+    "back": [
+      "boundary"
+    ],
+    "fold": [
+      "boundary"
+    ],
+    "route_endpoint": [
+      "position"
+    ]
+  },
+  "clauses": {
+    "geometry": {
+      "id": "geometry",
+      "text": "完整保留母图外框、折线和面板几何；全部文字内容与位置保持。",
+      "keys": [
+        [
+          "package",
+          "geometry"
+        ],
+        [
+          "text",
+          "content"
+        ],
+        [
+          "text",
+          "position"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "完整保留母图外框、折线和面板几何；全部文字内容与位置保持。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F03母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "外框、折线及面板几何保持",
+          "全部文字内容和位置保持"
+        ]
+      }
+    },
+    "style": {
+      "id": "style",
+      "text": "保持蓝灰几何建筑、浅灰底和暖橙路径色；正面建筑群的横向宽度、窗口形式和基线y760保持。",
+      "keys": [
+        [
+          "pattern",
+          "style"
+        ],
+        [
+          "skyline",
+          "width"
+        ],
+        [
+          "skyline",
+          "baseline"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "保持蓝灰几何建筑、浅灰底和暖橙路径色；正面建筑群的横向宽度、窗口形式和基线y760保持。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F03母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "蓝灰建筑、浅灰底与暖橙路径的视觉语言保持",
+          "正面建筑群横向宽度及基线保持",
+          "窗口形式保持"
+        ]
+      }
+    },
+    "skyline_height": {
+      "id": "skyline_height",
+      "text": "压低正面建筑群高度，最高建筑上缘落在y590—630区域，仍保留清楚的高低层次。",
+      "keys": [
+        [
+          "skyline",
+          "height"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "压低正面建筑群高度，最高建筑上缘落在y590—630区域，仍保留清楚的高低层次。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F03母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "正面最高建筑上缘落在指定区域",
+          "建筑群仍具有清楚的高低层次"
+        ]
+      }
+    },
+    "route_path": {
+      "id": "route_path",
+      "text": "将暖橙路线改为中心线位于y770—790的平滑跨面曲线，保持约9px线宽；中心线垂向极差≥12px，无可见折角，正面、第一侧面和背面由同一路线连接。",
+      "keys": [
+        [
+          "route",
+          "path"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "将暖橙路线改为中心线位于y770—790的平滑跨面曲线，保持约9px线宽；中心线垂向极差≥12px，无可见折角，正面、第一侧面和背面由同一路线连接。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F03母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "路线中心线处于y770—790区域",
+          "中心线垂向极差≥12px，连续平滑且没有可见折角",
+          "同一路线连接正面、第一侧面和背面"
+        ]
+      }
+    },
+    "skyline_clearance": {
+      "id": "skyline_clearance",
+      "text": "建筑群与品牌、品名及规格保持净空，不侵入文字区域。",
+      "keys": [
+        [
+          "skyline",
+          "clearance"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "建筑群与品牌、品名及规格保持净空，不侵入文字区域。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F03母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "建筑群不遮挡品牌及品名",
+          "建筑群不遮挡规格"
+        ]
+      }
+    },
+    "route_fold": {
+      "id": "route_fold",
+      "text": "路线跨x480、x680折线时衔接连续，保持一条无分支路径及9±1px线宽；折线置于路线之上且保持可见。",
+      "keys": [
+        [
+          "route",
+          "continuity"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "路线跨x480、x680折线时衔接连续，保持一条无分支路径及9±1px线宽；折线置于路线之上且保持可见。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F03母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "两道折线处路线连续接合，折线位置及可见性保持",
+          "仅有一条路线、无分支，线宽9±1px"
+        ]
+      }
+    },
+    "route_endpoint": {
+      "id": "route_endpoint",
+      "text": "路线在背面x1000—1100区间内结束，不越过x1120进入尾侧。",
+      "keys": [
+        [
+          "route",
+          "endpoint"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "路线在背面x1000—1100区间内结束，不越过x1120进入尾侧。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F03母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "路线端点位于背面指定内部区间",
+          "路线不进入尾侧面"
+        ]
+      }
+    },
+    "route_building_clearance": {
+      "id": "route_building_clearance",
+      "text": "路线与各面建筑实体的可见轮廓至少保持5px净空，不穿过或覆盖楼身。",
+      "keys": [
+        [
+          "route",
+          "clearance"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "路线与各面建筑实体的可见轮廓至少保持5px净空，不穿过或覆盖楼身。",
+        "drafted_by": "codex:revision_after_K01_K02_review"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F03母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "路线与各面建筑实体含描边的可见轮廓最短距离≥5px"
+        ]
+      }
+    },
+    "route_text_clearance": {
+      "id": "route_text_clearance",
+      "text": "路线与品牌、品名及规格的可见字形轮廓至少保持5px净空，不遮盖文字。",
+      "keys": [
+        [
+          "route",
+          "clearance"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "路线与品牌、品名及规格的可见字形轮廓至少保持5px净空，不遮盖文字。",
+        "drafted_by": "codex:revision_after_K01_K02_review"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F03母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "路线与全部文字可见字形轮廓最短距离≥5px"
+        ]
+      }
+    }
+  },
+  "targets": {
+    "skyline.height": "skyline_height",
+    "route.path": "route_path"
+  },
+  "fixed": [
+    "geometry"
+  ],
+  "keep": [
+    "style"
+  ],
+  "relations": [
+    {
+      "id": "skyline_avoids_text",
+      "subject": "skyline",
+      "kind": "avoids",
+      "object": "text",
+      "dependencies": [
+        [
+          "skyline",
+          "height"
+        ]
+      ],
+      "checks": [
+        "skyline_clearance"
+      ]
+    },
+    {
+      "id": "route_crosses_fold",
+      "subject": "route",
+      "kind": "crosses",
+      "object": "fold",
+      "dependencies": [
+        [
+          "route",
+          "path"
+        ]
+      ],
+      "checks": [
+        "route_fold"
+      ]
+    },
+    {
+      "id": "route_ends_back",
+      "subject": "route_endpoint",
+      "kind": "contained_by",
+      "object": "back",
+      "dependencies": [
+        [
+          "route",
+          "path"
+        ]
+      ],
+      "checks": [
+        "route_endpoint"
+      ]
+    },
+    {
+      "id": "route_avoids_skyline",
+      "subject": "route",
+      "kind": "avoids",
+      "object": "skyline",
+      "dependencies": [
+        [
+          "route",
+          "path"
+        ],
+        [
+          "skyline",
+          "height"
+        ]
+      ],
+      "checks": [
+        "route_building_clearance"
+      ]
+    },
+    {
+      "id": "route_avoids_text",
+      "subject": "route",
+      "kind": "avoids",
+      "object": "text",
+      "dependencies": [
+        [
+          "route",
+          "path"
+        ]
+      ],
+      "checks": [
+        "route_text_clearance"
+      ]
+    }
+  ],
+  "context": []
+}

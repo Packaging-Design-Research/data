@@ -1,0 +1,46 @@
+task,state,clause,instruction_en
+camellia,A,geometry,"Keep the entire flat outline, every fold, panel order and width ratios, flaps, glue strip and all text on its assigned panels. Show all edges at the original aspect ratio."
+camellia,A,main_position,"Keep the main flower, solid foliage, brand and specifications in their original positions. Preserve the pale gray-green Camellia linework."
+camellia,A,target_back_density,"Cluster pale flowers and leaves in the lower right of the back panel, thinning toward the center and upper left. Leave a clear channel of white space."
+camellia,A,flower_containment,Keep each complete pale flower head on one panel.
+camellia,A,fold_content,Let only thin stems and leaf lines cross folds. Keep flower heads intact.
+camellia,A,tail_continuation,Continue the back-panel leaf lines onto the terminal side.
+qinglan,A,geometry,"Keep the 1536 × 1024 canvas, all text and its position, rectangular outline and panel geometry."
+qinglan,A,mountain_style,"Preserve blue-gray and teal mountain layers, fine contours and sparse warm orange outlines."
+qinglan,A,target_mountain_layout,"Place the dominant peak at the lower right of the front panel, x = 345–470 with the summit near y = 475."
+qinglan,A,target_band_path,"Use one soft, pale mist band in the lower half to link the front, side and back."
+qinglan,A,brand_clearance,Lower the mountains on the left of the front panel to leave clear space around the existing brand and product name.
+qinglan,A,fold_continuity,Join both edges across each fold and keep a single unbranched band.
+qinglan,A,back_endpoint,Taper the mist naturally to an endpoint within the back panel.
+plant_soap,A,geometry,"Preserve all outer edges, folds, panel dimensions, text and text positions. Keep all Chinese and English characters inside the label."
+plant_soap,A,style,"Preserve the cream ground, gray-green linework and the position and size of the main flower and foliage on the front. Keep the label text dark green."
+plant_soap,A,back_position,"Move the single intact flower head to the lower right of the back panel, with its center at x = 1000–1060 and y = 690–750. Retain its size."
+plant_soap,A,label_fill,"Keep the pale cream label. Median RGB in both predefined blank regions must be within 12 per channel of #F7F1E3 (247, 241, 227). Preserve the label frame, shape and position."
+plant_soap,A,flower_panel,Keep the complete flower head within the back panel.
+plant_soap,A,flower_fold,Keep the whole flower head clear of folds. Only thin stems and leaf lines may cross folds.
+plant_soap,A,label_contrast,Keep the sRGB luminance contrast between the label and the dark green Chinese and English product names at least 4.5:1. Keep all glyphs intact and legible.
+cereal_biscuit,A,geometry,"Preserve the frame, folds, panel geometry, text and panel assignments. Keep the brand and specifications in place."
+cereal_biscuit,A,style,"Preserve the off-white ground and terracotta, mustard and gray-green geometric style. Keep the circles, rectangles and triangles unchanged in size, position and color. Preserve the card size, font and shape."
+cereal_biscuit,A,title_position,Move the front product-name card down with both language versions. Place its center at x = 220–260 and y = 731–742. Keep its original size of 260 × 82 px.
+cereal_biscuit,A,ribbon_path,"Keep the single horizontal ribbon near y = 800 on the lower edge, running from the front across the first side to the back and ending at x = 1060–1100."
+cereal_biscuit,A,title_panel,Keep the whole product-name card on the front panel.
+cereal_biscuit,A,title_clearance,"Keep the card clear of the brand, specifications and main shapes. Avoid overlap."
+cereal_biscuit,A,ribbon_fold,Keep the centerline continuous at x = 480 and 680. Maintain a single unbranched ribbon 12 ± 2 px wide with visible fold lines above it.
+cereal_biscuit,A,ribbon_endpoint,"End the ribbon on the back panel at x = 1000–1100, clear of the terminal side."
+cereal_biscuit,A,card_band_clearance,Keep at least 8 px of clear space between visible card and ribbon contours.
+cereal_biscuit,A,ribbon_shape_clearance,"Leave at least 2 px between the ribbon and the outlines of the main circles, rectangles and triangles. Do not cover the shapes."
+city_postcard,A,geometry,"Keep the outer frame, folds, panel geometry and all text in its original position."
+city_postcard,A,style,"Keep the blue-gray buildings, pale gray background and warm orange path. Preserve skyline width, window shapes and the baseline at y = 760."
+city_postcard,A,skyline_height,Lower the front skyline so the tallest building ends at y = 590–630. Keep distinct building heights.
+city_postcard,A,route_path,Keep the single horizontal warm orange route near y = 790 from the front across the first side to the back.
+city_postcard,A,skyline_clearance,"Keep the buildings clear of the brand, product name and specifications."
+city_postcard,A,route_fold,Join the route at x = 480 and 680. Keep a single unbranched line 9 ± 1 px wide with visible folds above it.
+city_postcard,A,route_endpoint,End the route inside the back panel at x = 1000–1100 and keep it out of the terminal side beyond x = 1120.
+city_postcard,A,route_building_clearance,Keep at least 5 px between the route and the building silhouettes on every panel. Do not cross or cover buildings.
+city_postcard,A,route_text_clearance,"Leave at least 5 px between the route and the visible contours of all brand, product and specification text."
+fixture,test,target_front_composition,Concentrate the main graphic in the lower front panel and leave room above for the brand.
+fixture,test,brand_position,Keep the brand text and its position unchanged.
+fixture,test,fold_continuity_check,Join decorative lines on both sides of each fold.
+plant_soap,B,label_fill,"Change the label to wheat gold. Use #D9B66F (217, 182, 111) with a per-channel tolerance of 12 in both blank regions. Preserve its frame, shape and position."
+cereal_biscuit,B,ribbon_path,"Draw a smooth ribbon across panels. Place its centerline at y = 674–675 for x = 90–400, transitioning smoothly at x = 400–480 to y = 716–732 on the side and back. Keep the width near 12 px, the vertical range at least 12 px and the path free of visible corners."
+city_postcard,B,route_path,"Use a smooth warm orange curve at y = 770–790 across the front, first side and back. Keep its width near 9 px and vertical range at least 12 px, without visible corners."

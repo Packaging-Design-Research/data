@@ -1,0 +1,326 @@
+English codebook
+================
+Relation-constrained prompt revision for local image editing in multi-panel packaging
+PeerJ Computer Science manuscript 155969
+
+Reading the data
+----------------
+The CSV files use UTF-8, comma delimiters and a single header. Quoted text
+may span lines. Preserve candidate IDs, task codes and reviewer IDs as text.
+All coordinates are in pixels (px). The top left is the origin. Larger x
+values are farther right and larger y values are farther down.
+
+Use candidate as the link between artwork, prompts, decisions, ratings,
+measurements and summaries. Checklists also require clause and subrequirement.
+Use rater to distinguish individual ratings for the same image. A repeated
+candidate across stages can refer to a new evaluation of the same image.
+The suffix -v2 identifies a separately generated image in a later comparison.
+
+Task and condition keys
+-----------------------
+Raw task   Standard task     Design and requested change
+甲         camellia          Camellia care package, back-panel pattern density
+乙         qinglan           Qinglan tea, mountain layout and mist continuity
+F01        plant_soap        Botanical soap, back flower and label fill
+F02        cereal_biscuit    Grain biscuits, product-name card and ribbon
+F03        city_postcard     City postcard, skyline height and orange route
+
+basic_local_editing          Basic local editing uses the local request.
+full_preservation_checklist  The checklist includes all applicable relations.
+relation_constrained_method  The method selects relations by dependencies.
+All three conditions use the full applicable checklist for evaluation.
+
+The following table links each branch to its candidate IDs. The columns
+follow the condition order above. These are identifiers, not scores.
+
+Task and stage                 Basic     Checklist   Relation
+Camellia round 1               C28       C17         C84
+Camellia round 2, endpoint     N62       N26         N83
+Qinglan round 1                C71       C43         C56
+Qinglan round 2                N47       N19         N95
+Qinglan round 3, endpoint      N47-v2    N19-v2      N95-v2
+Soap round 1, endpoint         P16       P43         P87
+Biscuit round 1                P45       P49         P71
+Biscuit round 2, continuation Q18       Q62         Q85
+Biscuit round 2, parallel      P45-v2    P49-v2      P71-v2
+Biscuit round 3, endpoint      Q18-v2    Q62-v2      Q85-v2
+Postcard round 1               P66       P37         P19
+Postcard round 2, endpoint     P66-v2    P37-v2      P19-v2
+
+The second-round continuations use the corresponding first-round candidate
+as the editing source. The third-round biscuit candidates continue the Q
+branch. The P-v2 biscuit branch is a separate comparison. The designer
+retained P45 and its card position for actual use. Adoption and meeting
+every requirement are separate decisions. Codes such as 03D and 04E refer
+to illustrations in the design cases, outside the 36-run comparison.
+
+Illustrative designs in the project repository
+----------------------------------------------
+The cases/ directory covers 20 design tasks, distinct from the quantitative
+comparison. All original images are PNGs. The case index contains 38 outputs.
+The reference index has 43 input uses. There are 24 unique reference files
+plus candidate 16-D, which also serves as the input to 16-E.
+
+cases/case_index.csv
+case_id          Two-digit task number and candidate letter, e.g. 03-D.
+task_number      Two-digit case number, including a leading zero.
+format           D is a primary design. E is a revised primary design.
+                 G, L and P stand for global rearrangement, local editing
+                 and itemized preservation in the separate prompt comparison.
+role             selected_case_design is the design retained for that case.
+                 earlier_case_design is a previous version. source_for_16E
+                 identifies the intermediate reference for the notebook.
+                 prompt_comparison identifies one of the 12 G/L/P candidates.
+candidate_file   Relative path to the candidate image.
+width_px, height_px, sha256  Original PNG dimensions and file digest.
+author_feedback_id  Link to one of the two human comments, or blank.
+prompt_original  Original instruction, including its line breaks.
+brief_en         English summary of the Chinese design instructions. For
+                 G/L/P the original English prompt is repeated in full.
+
+The D/E instructions ask for a single flat artwork. They preserve the
+original text, dimensions and panel order except where a specific change
+is requested. Brand names and text printed on the package are part of the
+original design. The English brief describes the intended edit. The original
+prompt preserves the full constraints and exact wording.
+
+cases/reference_index.csv lists each input in the order given to the tool.
+case_id is the link to case_index.csv. input_order starts at 1. reference_file
+is the relative path to the source image. sha256 is its file digest. A
+reference can be reused across candidates. The 16-E source is in candidates/.
+
+cases/author_feedback.csv records two initial human comments. The columns
+author_feedback_id and task_number identify the comment and case. The
+original_comment field preserves the author's words and formatting marks.
+comment_en gives the English meaning. HF03 and HF04 concern local changes
+in the Camellia and Qinglan cases. These comments are qualitative design
+input, separate from the professional ratings. The other 18 initial critiques
+are unavailable as separate transcripts.
+
+Figure 2 uses 03-D and its reference. Figure 3 uses the G/L/P versions of
+01 through 04. Figure 4 compares D and E in cases 04, 15 and 16. Figure 5
+shows details of 03-D, 06-D, 14-E, 04-E, 10-D and 18-D.
+
+Artwork and prompts
+-------------------
+artwork-index.csv has one row per available PNG.
+file          Relative path from the repository root.
+candidate     Candidate ID. A blank identifies a source image.
+task          Standard task name from the table above.
+stage         Calibration or prospective baseline, or the generation round.
+role          source for an input layout, candidate for an edited layout.
+width_px      Image width in pixels.
+height_px     Image height in pixels.
+sha256        SHA-256 digest of the original PNG file bytes.
+
+data/submitted_prompts.csv has one row for each of the 24 archived prompts.
+candidate, task and condition identify the output, task and strategy.
+round                 Generation round within the task.
+editing_source        Input image path or ID of the preceding candidate.
+comparison_reference  Source layout for checking fixed requirements.
+prompt_characters     Number of Unicode code points in prompt_original,
+                      including spaces and LF line breaks, excluding a
+                      trailing file newline.
+prompt_original       Exact text sent to the image tool. Preserve the Chinese
+                      instructions and English framing text in calculations.
+
+data/prompt_translations.csv has candidate and prompt_en. The latter is an
+English translation for reading. Use prompt_original to reproduce lengths.
+For the three prospective tasks, sum the first-round counts by condition.
+The totals are 1,339, 1,813 and 1,505. Relative reduction is one minus the
+ratio of the relation-constrained total to the full checklist total.
+
+Checklists and English criteria
+--------------------------------
+The following files each contain one row for one candidate and one item.
+calibration_round1_checks.csv           81 items for six candidates
+calibration_round2_checks.csv           81 items for six candidates
+prospective_round1_original_checks.csv 153 items for nine candidates
+biscuit_round2_checks.csv               54 items for three candidates
+
+candidate        Candidate ID from the branch table.
+task             Raw task code. Convert it to the standard name above.
+clause           Identifier for a group of related requirements.
+subrequirement   Item number within the clause, starting at 1.
+K01_initial      First independent judgment from the structural reviewer.
+K02_initial      First independent judgment from the visual reviewer.
+final            Agreed decision at the original review stage.
+
+pass means the evidence meets the item. fail means it does not. An
+unresolved item lacks enough evidence for a decision. The software also
+uses missing observations in tests. Full qualification requires every
+applicable item to pass. The initial columns supply Cohen's kappa. Use
+final for the recorded count before applying later reassessments.
+
+data/criteria_en.csv gives the English meaning of each item.
+task             Standard task name.
+state            A for the initial assessment criteria. B supplies changed
+                 criteria for preset software follow-ups only.
+clause           Clause identifier in the original assessment or task input.
+subrequirement   One-based index inside that clause.
+criterion_en     English statement of the requirement.
+
+For the four original checklists, join the normalized task, clause and item
+number to state A. State B overrides only the listed clauses in the software
+tests. The ID suffix -v2 is an image version and is independent of state B.
+
+data/clauses_en.csv maps task, state and clause to instruction_en, the
+English wording of the instruction. The fixture/test rows explain the three
+format examples in new_instruction_fixture.json. Those examples are used
+only to test input handling.
+
+data/reassessed_totals.csv records two later determinations.
+candidate                        Image ID, unchanged across assessments.
+initial_passed                   Count from the original final column.
+reassessed_passed                Count used in the manuscript.
+total                            Number of applicable requirements.
+basis                            Measurement or author-confirmed total.
+item_level_reassessment_available  yes if the revised item can be traced
+                                   directly, no for an aggregate only.
+
+P45 initially met 18 of 18 items under the visual bounding-box assessment.
+The continuous-boundary check found a size deviation. Change the decision
+for style item 2 to fail in the analysis, yielding 17 of 18. Preserve the
+original row for the initial agreement and audit. P87 initially met 14 of
+16, with both back_position items failing. The later author-confirmed count
+was 15 of 16. The available record gives only the revised total. It does
+not identify which back_position decision changed. Do not infer this item
+or change either reviewer's initial judgment.
+
+data/additional_round_check_summaries.csv has 12 rows for the later runs.
+candidate, task and condition follow the keys above.
+stage                             Round and branch of the comparison.
+passed, failed, total             Counts of met, unmet and applicable items.
+record_type                       author_confirmed_summary identifies a
+                                  reported aggregate.
+original_candidate_image_included yes/no for the original candidate PNG.
+item_level_checks_included        yes/no for the underlying individual checks.
+
+There are 204 items in those summaries, 45 from Qinglan and 159 from the
+three later prospective comparisons. The original checks cover 162
+calibration and 207 prospective items. Together these account for 207
+calibration items and 366 prospective items across 36 candidates. Counts
+of independent decisions are twice the item counts. Only the first four
+files above include the individual decisions. For a given condition, sum the passing and applicable counts across the
+three prospective endpoints to obtain the pooled result. For equal task
+weights, average the three task pass rates instead.
+
+Professional ratings
+--------------------
+calibration_round1_ratings.csv   36 rows for six designs and six evaluators
+calibration_round2_ratings.csv   36 rows for six designs and six evaluators
+prospective_round1_ratings.csv   54 rows for nine designs and six evaluators
+biscuit_round3_ratings.csv       18 rows for three designs and six evaluators
+
+Each row is a single evaluator's ratings of a candidate. The six columns
+are candidate, rater and the following four scores in manuscript order.
+rater is a coded evaluator ID, R01 through R06. The scale is 1 to 5. Scores
+2 and 4 fall between the anchors. A blank denotes a missing score. All
+supplied individual rating rows have four scores.
+
+compositional_order
+1 The layout obscures the hierarchy. 3 The main hierarchy is recognizable
+but local emphasis or spacing needs work. 5 The focal point and reading
+order are clear.
+visual_coherence
+1 Colors, motifs or panel transitions conflict. 3 The design is generally
+coherent with some abrupt transitions. 5 The edit fits a consistent style.
+information_clarity
+1 Key information is obscured, hard to read or poorly organized. 3 Main
+information is readable but spacing or order needs work. 5 The information
+is clear and its reading sequence is evident.
+edit_satisfaction
+1 The edit needs substantial reworking. 3 The main direction is in place
+with details to revise. 5 The evaluator would use the design as a basis
+for further work.
+
+data/endpoint_rating_medians.csv has 15 rows, one per task and condition.
+candidate, task, condition and round identify the endpoint. The four score
+columns give the medians of the six ratings at that stage. record_type is
+individual_scores_available when the endpoint scores are included, and
+author_confirmed_medians when the later assessment is available as medians.
+For the soap task, the same image IDs appear at both assessments. P87's
+edit satisfaction median was 3 initially and 4 at the endpoint. The first
+assessment is kept in prospective_round1_ratings.csv. Do not pool stages.
+
+For the third biscuit round, pair the three candidates by rater. For each
+dimension, take the median and the quartiles by linear interpolation at
+positions (n - 1) times 0.25 and 0.75 in the zero-indexed sorted array.
+Use the six within-rater rankings with ties averaged. The exact Friedman
+test enumerates all 6^6 permutations, including repeated ranks. Kendall's W
+is the tie-corrected statistic divided by 12. Holm adjustment covers the
+four dimensions. These statistics use the original third-round scores.
+
+Biscuit card measurements
+-------------------------
+data/biscuit_card_measurements.csv contains first- and third-round records.
+candidate and round identify the artwork. left_px, right_px, top_px and
+bottom_px are continuous boundaries. A fraction is an exact rational
+number. Decimal entries reproduce the supplied coordinates. center_pass
+and size_pass are Boolean decisions. source distinguishes local PNG
+measurements from author-confirmed measurements.
+
+On a 1536 by 1024 RGB image, use x = 100–419 and y = 670–787, inclusive.
+For each row, subtract the pixel's blue value from the mean blue value
+at x = 103–108. Keep pixels with a difference of at least 15, R > 180,
+G > 178 and B > 150. Retain rows with more than 180 qualifying pixels.
+Interpolate each threshold crossing at a difference of 15 between adjacent
+pixels. Take the minimum left and maximum right crossings along retained
+rows and the outermost upper and lower crossings of the qualifying contour.
+
+Width is right minus left and height is bottom minus top. The two center
+coordinates are the means of opposite boundaries. The center must be within
+x = 220–260 and y = 731–742, inclusive. The unrounded size must equal
+260 by 82 px with zero tolerance. P45, P49 and P71 are measured from PNGs.
+The three Q-v2 rows support arithmetic checks on the recorded boundaries.
+Q85-v2's exact dimensions were confirmed by the authors. The displayed
+coordinates alone cannot establish the original unrounded pixel crossings.
+The second-round integer boxes in the paper are a separate measurement.
+
+Software inputs and test data
+-----------------------------
+software/inputs/F01_A.json through F03_B.json hold three task pairs.
+A denotes an initial input. B denotes a preset follow-up for the software
+experiment. F01 changes the fill target to wheat gold, F02 specifies a
+curved ribbon, and F03 specifies a curved route. The source layouts were
+drawn programmatically and exported to SVG and PNG. They use a 1536 by
+1024 canvas. Panel x bounds from left to right are 48–480, 480–680,
+680–1120 and 1120–1360, followed by the glue strip at 1360–1488. Flaps
+occupy y = 100–160 and 850–924. Clearances include strokes and line caps.
+
+schema identifies the input format. task_label describes the task in the
+original language. freeze gives the registration time, registrant label and
+version. comparison_basis identifies the reference layout. nodes lists the
+objects and their attributes. clauses maps IDs to text, object-attribute
+keys, source quotations and criteria. Each criterion gives a reference basis
+and an ordered list of requirements. targets maps writable attribute keys
+to clauses. fixed holds invariant conditions. keep holds preservation
+conditions. relations identifies the subject, relation type, object, keys
+that activate the relation and check clauses. context lists supplementary
+instructions. See clauses_en.csv and criteria_en.csv for English equivalents.
+
+The task-packages directory under software/code/full/ contains two format
+examples derived from Camellia and Qinglan cases, plus a parser example.
+The parser example checks placement of a graphic in the lower front area,
+clearance above it, brand position within the preset tolerance, unchanged
+lettering, continuous joins and absence of visible offset across folds.
+Its time and reviewer fields are placeholders. The unit tests also use
+original text under runtime/manuscript/working-v11/supplement-S1/prompts/.
+03-D requests the Camellia density edit. 04-D uses one image for geometry
+and a second for style, with a low back ridge and continuous mist. 04-E
+uses a single rectangular source and specifies the peak and fold positions.
+These inputs and their reference images are used for source verification.
+They are separate from the 36 comparison runs. The binary file in
+software/inputs/ is an identity fixture for software-only state transitions.
+
+software/manifest.json records the fixed seed, permutations per scope,
+relative file locations and SHA-256 hashes for task inputs and variants.
+The generated summary.json gives totals for each configuration. The files
+permutations.csv, scope_checks.csv, preservation_checks.csv and
+qualification_checks.csv record individual tests. The fields input_state,
+scope and permutation identify the task state, writable attribute set and
+permutation number. A true/false field records whether the named condition
+held. A blank atomicity result means the operation was not rejected.
+compiled_prompts.json stores one baseline prompt per input and its selected
+clauses. controlled_traces/ contains the corresponding transition records.
+These generated outputs are separate from the archived artwork evaluations.

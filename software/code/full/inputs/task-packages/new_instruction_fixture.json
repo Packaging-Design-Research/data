@@ -1,0 +1,67 @@
+{
+  "schema": "task-package-v1",
+  "example_note": "格式示例（new_instruction类型）：演示未参与规则开发的新任务如何进入流程。条款文本为格式占位，不是真实任务，不是历史原文，不得作为任何实验输入使用。",
+  "task_label": "格式示例-新包装任务（非真实）",
+  "freeze": {
+    "frozen_at": "生成前填写（ISO 8601时间）",
+    "frozen_by": "责任人编号（不得由程序代填）",
+    "version": "v1",
+    "independence_note": "新任务的条款应在其任何候选生成之前起草并冻结；依赖与判据由未参与开发的人员复核后填写"
+  },
+  "comparison_basis": {
+    "note": "比较基准为该任务的固定展开结构母图；其路径与SHA-256在会话初始化时以AssetIdentity传入并核验"
+  },
+  "nodes": {
+    "front_graphic": ["composition"],
+    "brand_text": ["position"],
+    "fold_line": ["continuity"]
+  },
+  "clauses": {
+    "target_front_composition": {
+      "id": "target_front_composition",
+      "text": "将正面主图组织为下部集中构图，上部留出品牌净空。",
+      "keys": [["front_graphic", "composition"]],
+      "source": {"type": "new_instruction", "note": "由设计者在任务包起草（新人工指令，非历史原文）"},
+      "criterion": {
+        "reference_basis": "对照该任务冻结的比较基准母图，由外部核查人员观察",
+        "requirements": ["正面主图集中于下部指定区域", "上部与品牌文字保持净空"]
+      }
+    },
+    "brand_position": {
+      "id": "brand_position",
+      "text": "品牌文字位置与内容保持不变。",
+      "keys": [["brand_text", "position"]],
+      "source": {"type": "new_instruction", "note": "由设计者在任务包起草（新人工指令，非历史原文）"},
+      "criterion": {
+        "reference_basis": "对照该任务冻结的比较基准母图，由外部核查人员观察",
+        "requirements": ["品牌中心位移处于预定容差内", "文字内容与字形保持"]
+      }
+    },
+    "fold_continuity_check": {
+      "id": "fold_continuity_check",
+      "text": "装饰线条在每道折线两侧保持接合。",
+      "keys": [["fold_line", "continuity"]],
+      "source": {"type": "new_instruction", "note": "由设计者在任务包起草（新人工指令，非历史原文）"},
+      "criterion": {
+        "reference_basis": "对照该任务冻结的比较基准母图，由外部核查人员观察",
+        "requirements": ["折线两侧线条端点接合", "接合处无明显错位"]
+      }
+    }
+  },
+  "targets": {
+    "front_graphic.composition": "target_front_composition"
+  },
+  "fixed": ["brand_position"],
+  "keep": [],
+  "relations": [
+    {
+      "id": "graph_avoids_brand",
+      "subject": "front_graphic",
+      "kind": "avoids",
+      "object": "brand_text",
+      "dependencies": [["front_graphic", "composition"]],
+      "checks": ["fold_continuity_check"]
+    }
+  ],
+  "context": []
+}

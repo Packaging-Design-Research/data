@@ -1,0 +1,409 @@
+{
+  "schema": "task-package-v1",
+  "task_label": "谷物饼干：品名卡迁移与跨面装饰带",
+  "freeze": {
+    "frozen_at": "2026-10-13T11:50:33+08:00",
+    "frozen_by": "codex:formal_execution_registration",
+    "version": "prospective-light-formal-v1-initial-A"
+  },
+  "comparison_basis": {
+    "ref_key": "F02",
+    "note": "三策略共用本工作区新建母图；SVG和PNG由程序编写与导出，非原作者手绘，非历史候选"
+  },
+  "nodes": {
+    "package": [
+      "geometry"
+    ],
+    "text": [
+      "content"
+    ],
+    "brand": [
+      "position"
+    ],
+    "specification": [
+      "position"
+    ],
+    "pattern": [
+      "style"
+    ],
+    "shapes": [
+      "layout"
+    ],
+    "title": [
+      "position",
+      "style",
+      "containment",
+      "clearance",
+      "band_clearance"
+    ],
+    "ribbon": [
+      "path",
+      "continuity",
+      "endpoint",
+      "clearance"
+    ],
+    "front": [
+      "boundary"
+    ],
+    "back": [
+      "boundary"
+    ],
+    "fold": [
+      "boundary"
+    ],
+    "ribbon_endpoint": [
+      "position"
+    ]
+  },
+  "clauses": {
+    "geometry": {
+      "id": "geometry",
+      "text": "完整保留母图外框、折线及面板几何；全部文字内容和面板归属保持，品牌字与规格的位置保持。",
+      "keys": [
+        [
+          "package",
+          "geometry"
+        ],
+        [
+          "text",
+          "content"
+        ],
+        [
+          "brand",
+          "position"
+        ],
+        [
+          "specification",
+          "position"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "完整保留母图外框、折线及面板几何；全部文字内容和面板归属保持，品牌字与规格的位置保持。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F02母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "外框、折线和面板几何保持",
+          "全部文字内容和面板归属保持",
+          "品牌字与规格位置保持"
+        ]
+      }
+    },
+    "style": {
+      "id": "style",
+      "text": "保持米白底和陶土红、芥黄、灰绿几何语言；圆、矩形和三角形的尺寸、位置及颜色保持，品名卡的尺寸、字体和形状保持。",
+      "keys": [
+        [
+          "shapes",
+          "layout"
+        ],
+        [
+          "pattern",
+          "style"
+        ],
+        [
+          "title",
+          "style"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "保持米白底和陶土红、芥黄、灰绿几何语言；圆、矩形和三角形的尺寸、位置及颜色保持，品名卡的尺寸、字体和形状保持。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F02母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "原几何形状的尺寸、位置和颜色保持",
+          "品名卡尺寸、字体及形状保持"
+        ]
+      }
+    },
+    "title_position": {
+      "id": "title_position",
+      "text": "将正面的品名卡及其中文、英文一起下移，卡中心落在x220—260、y731—742区域，保持260×82的原尺寸。",
+      "keys": [
+        [
+          "title",
+          "position"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "将正面的品名卡及其中文、英文一起下移，卡中心落在x220—260、y731—742区域，保持260×82的原尺寸。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F02母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "品名卡中心落在x220—260、y731—742指定区域",
+          "中文和英文随卡整体移动"
+        ]
+      }
+    },
+    "ribbon_path": {
+      "id": "ribbon_path",
+      "text": "装饰带保持母图下缘y800附近的水平单带，从正面经第一侧面延伸至背面，在x1060—1100之间结束。",
+      "keys": [
+        [
+          "ribbon",
+          "path"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "装饰带保持母图下缘y800附近的水平单带，从正面经第一侧面延伸至背面，在x1060—1100之间结束。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F02母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "装饰带仍位于母图下缘的水平路径",
+          "装饰带连接正面、第一侧面和背面"
+        ]
+      }
+    },
+    "title_panel": {
+      "id": "title_panel",
+      "text": "整张品名卡留在正面内，",
+      "keys": [
+        [
+          "title",
+          "containment"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "整张品名卡留在正面内，",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F02母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "品名卡全部位于正面x48—480内"
+        ]
+      }
+    },
+    "title_clearance": {
+      "id": "title_clearance",
+      "text": "品名卡与品牌、规格和主几何形体均保持分离，彼此不遮盖。",
+      "keys": [
+        [
+          "title",
+          "clearance"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "品名卡与品牌、规格和主几何形体均保持分离，彼此不遮盖。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F02母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "品名卡不遮盖品牌和规格",
+          "品名卡不遮盖圆、矩形和三角形主形体"
+        ]
+      }
+    },
+    "ribbon_fold": {
+      "id": "ribbon_fold",
+      "text": "装饰带跨x480、x680折线时中心路径连续，保持一条无分支主带及12±2px线宽；折线置于带之上且保持可见。",
+      "keys": [
+        [
+          "ribbon",
+          "continuity"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "装饰带跨x480、x680折线时中心路径连续，保持一条无分支主带及12±2px线宽；折线置于带之上且保持可见。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F02母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "两道折线处同一装饰带连续接合，折线位置及可见性保持",
+          "仅有一条主带、无分支，线宽12±2px"
+        ]
+      }
+    },
+    "ribbon_endpoint": {
+      "id": "ribbon_endpoint",
+      "text": "装饰带在背面内部x1000—1100之间收尾，不进入尾侧面。",
+      "keys": [
+        [
+          "ribbon",
+          "endpoint"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "装饰带在背面内部x1000—1100之间收尾，不进入尾侧面。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F02母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "装饰带终点处于背面内部的指定区域",
+          "装饰带不进入尾侧面"
+        ]
+      }
+    },
+    "card_band_clearance": {
+      "id": "card_band_clearance",
+      "text": "品名卡与装饰带的可见轮廓之间至少保持8px净空，彼此不遮盖。",
+      "keys": [
+        [
+          "title",
+          "band_clearance"
+        ],
+        [
+          "ribbon",
+          "clearance"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "品名卡与装饰带的可见轮廓之间至少保持8px净空，彼此不遮盖。",
+        "drafted_by": "codex:revision_after_K01_K02_review"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F02母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "品名卡与装饰带含描边/端帽的可见轮廓最短距离≥8px"
+        ]
+      }
+    },
+    "ribbon_shape_clearance": {
+      "id": "ribbon_shape_clearance",
+      "text": "装饰带与圆、矩形和三角形主形体的可见轮廓至少保持2px净空，不覆盖主形体。",
+      "keys": [
+        [
+          "ribbon",
+          "clearance"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "装饰带与圆、矩形和三角形主形体的可见轮廓至少保持2px净空，不覆盖主形体。",
+        "drafted_by": "codex:revision_after_K01_K02_review"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F02母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "装饰带与各面主几何形体含描边的可见轮廓最短距离≥2px"
+        ]
+      }
+    }
+  },
+  "targets": {
+    "title.position": "title_position",
+    "ribbon.path": "ribbon_path"
+  },
+  "fixed": [
+    "geometry"
+  ],
+  "keep": [
+    "style"
+  ],
+  "relations": [
+    {
+      "id": "title_in_front",
+      "subject": "title",
+      "kind": "contained_by",
+      "object": "front",
+      "dependencies": [
+        [
+          "title",
+          "position"
+        ]
+      ],
+      "checks": [
+        "title_panel"
+      ]
+    },
+    {
+      "id": "title_avoids_shapes",
+      "subject": "title",
+      "kind": "avoids",
+      "object": "shapes",
+      "dependencies": [
+        [
+          "title",
+          "position"
+        ]
+      ],
+      "checks": [
+        "title_clearance"
+      ]
+    },
+    {
+      "id": "ribbon_crosses_fold",
+      "subject": "ribbon",
+      "kind": "crosses",
+      "object": "fold",
+      "dependencies": [
+        [
+          "ribbon",
+          "path"
+        ]
+      ],
+      "checks": [
+        "ribbon_fold"
+      ]
+    },
+    {
+      "id": "ribbon_ends_back",
+      "subject": "ribbon_endpoint",
+      "kind": "contained_by",
+      "object": "back",
+      "dependencies": [
+        [
+          "ribbon",
+          "path"
+        ]
+      ],
+      "checks": [
+        "ribbon_endpoint"
+      ]
+    },
+    {
+      "id": "title_avoids_ribbon",
+      "subject": "title",
+      "kind": "avoids",
+      "object": "ribbon",
+      "dependencies": [
+        [
+          "title",
+          "position"
+        ],
+        [
+          "ribbon",
+          "path"
+        ]
+      ],
+      "checks": [
+        "card_band_clearance"
+      ]
+    },
+    {
+      "id": "ribbon_avoids_shapes",
+      "subject": "ribbon",
+      "kind": "avoids",
+      "object": "shapes",
+      "dependencies": [
+        [
+          "ribbon",
+          "path"
+        ]
+      ],
+      "checks": [
+        "ribbon_shape_clearance"
+      ]
+    }
+  ],
+  "context": []
+}

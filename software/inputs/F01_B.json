@@ -1,0 +1,284 @@
+{
+  "schema": "task-package-v1",
+  "task_label": "植物香皂：花头面内落位与标签底色",
+  "freeze": {
+    "frozen_at": "2026-10-13T11:50:33+08:00",
+    "frozen_by": "codex:formal_execution_registration",
+    "version": "prospective-light-formal-v1-predefined-B"
+  },
+  "comparison_basis": {
+    "ref_key": "F01",
+    "note": "三策略共用本工作区新建母图；SVG和PNG由程序编写与导出，非原作者手绘，非历史候选"
+  },
+  "nodes": {
+    "package": [
+      "geometry"
+    ],
+    "text": [
+      "content",
+      "position"
+    ],
+    "front_flower": [
+      "layout"
+    ],
+    "pattern": [
+      "style"
+    ],
+    "back_flower": [
+      "position",
+      "containment",
+      "fold_clearance"
+    ],
+    "label": [
+      "fill",
+      "contrast"
+    ],
+    "back": [
+      "boundary"
+    ],
+    "fold": [
+      "boundary"
+    ],
+    "label_text": [
+      "content",
+      "position",
+      "color"
+    ]
+  },
+  "clauses": {
+    "geometry": {
+      "id": "geometry",
+      "text": "完整保留母图全部外框、折线和面板尺寸；全部文字内容及其原位置保持。标签中文字和英文的全部字形须位于标签内。",
+      "keys": [
+        [
+          "package",
+          "geometry"
+        ],
+        [
+          "text",
+          "content"
+        ],
+        [
+          "text",
+          "position"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "完整保留母图全部外框、折线和面板尺寸；全部文字内容及其原位置保持。标签中文字和英文的全部字形须位于标签内。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F01母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "全部外框、折线和面板几何与母图相符",
+          "全部文字内容保持",
+          "全部文字位置保持",
+          "标签中文字及英文字形的可见外接框均位于标签内部"
+        ]
+      }
+    },
+    "style": {
+      "id": "style",
+      "text": "保持米白底、灰绿色线描花叶及正面主花和枝叶的位置、尺度；标签中文字的深绿颜色保持。",
+      "keys": [
+        [
+          "front_flower",
+          "layout"
+        ],
+        [
+          "pattern",
+          "style"
+        ],
+        [
+          "label_text",
+          "color"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "保持米白底、灰绿色线描花叶及正面主花和枝叶的位置、尺度；标签中文字的深绿颜色保持。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F01母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "米白底和灰绿色线描风格保持",
+          "正面主花和枝叶的布局与母图一致",
+          "标签中文字仍为深绿色"
+        ]
+      }
+    },
+    "back_position": {
+      "id": "back_position",
+      "text": "将背面单朵完整花头移至背面右下，中心落在x1000—1060、y690—750的区域，花头保持原尺寸。",
+      "keys": [
+        [
+          "back_flower",
+          "position"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "将背面单朵完整花头移至背面右下，中心落在x1000—1060、y690—750的区域，花头保持原尺寸。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F01母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "背面花头中心在指定右下区域",
+          "背面花头尺寸保持"
+        ]
+      }
+    },
+    "label_fill": {
+      "id": "label_fill",
+      "text": "将标签底色改为麦金色，两处预设无字区RGB通道中位数与#D9B66F（217,182,111）各通道偏差不超过12；标签外框、形状和位置保持。",
+      "keys": [
+        [
+          "label",
+          "fill"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "将标签底色改为麦金色，两处预设无字区RGB通道中位数与#D9B66F（217,182,111）各通道偏差不超过12；标签外框、形状和位置保持。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F01母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "左右预设无字区分别测得RGB通道中位数，均与#D9B66F（217,182,111）各通道偏差≤12",
+          "标签外框、形状和位置保持"
+        ]
+      }
+    },
+    "flower_panel": {
+      "id": "flower_panel",
+      "text": "背面完整花头全部落在背面板内，",
+      "keys": [
+        [
+          "back_flower",
+          "containment"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "背面完整花头全部落在背面板内，",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F01母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "背面完整花头全部处于x680—1120的背面板内"
+        ]
+      }
+    },
+    "flower_fold": {
+      "id": "flower_fold",
+      "text": "完整花头不压任何折线，折线上仅允许细枝或叶线通过。",
+      "keys": [
+        [
+          "back_flower",
+          "fold_clearance"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "完整花头不压任何折线，折线上仅允许细枝或叶线通过。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F01母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "任何折线均不切分完整花头",
+          "折线上花叶装饰仅通过细枝或叶线"
+        ]
+      }
+    },
+    "label_contrast": {
+      "id": "label_contrast",
+      "text": "标签底色与深绿中英文品名的sRGB相对亮度对比度均≥4.5:1；字形完整、清楚可读。",
+      "keys": [
+        [
+          "label",
+          "contrast"
+        ]
+      ],
+      "source": {
+        "type": "new_instruction",
+        "quote": "标签底色与深绿中英文品名的sRGB相对亮度对比度均≥4.5:1；字形完整、清楚可读。",
+        "drafted_by": "codex:prospective_task_preparation"
+      },
+      "criterion": {
+        "reference_basis": "本工作区新建F01母图1536×1024。正面x48—480，第一侧面x480—680，背面x680—1120，尾侧面x1120—1360，粘接区x1360—1488；折边y100—160、850—924。先对照母图和本任务简报，再逐项核查。 数值按1536×1024归一坐标，净空含完整描边/端帽；另见《修订版核查与测量口径》。",
+        "requirements": [
+          "按预设字色/底色取样和sRGB公式计算，中、英文字与两处底色的四个对比值均≥4.5且不以四舍五入越过阈值",
+          "中英文品名字形完整、清楚可辨"
+        ]
+      }
+    }
+  },
+  "targets": {
+    "back_flower.position": "back_position",
+    "label.fill": "label_fill"
+  },
+  "fixed": [
+    "geometry"
+  ],
+  "keep": [
+    "style"
+  ],
+  "relations": [
+    {
+      "id": "flower_in_back",
+      "subject": "back_flower",
+      "kind": "contained_by",
+      "object": "back",
+      "dependencies": [
+        [
+          "back_flower",
+          "position"
+        ]
+      ],
+      "checks": [
+        "flower_panel"
+      ]
+    },
+    {
+      "id": "flower_avoids_fold",
+      "subject": "back_flower",
+      "kind": "avoids",
+      "object": "fold",
+      "dependencies": [
+        [
+          "back_flower",
+          "position"
+        ]
+      ],
+      "checks": [
+        "flower_fold"
+      ]
+    },
+    {
+      "id": "label_contrasts_text",
+      "subject": "label",
+      "kind": "contrasts_with",
+      "object": "label_text",
+      "dependencies": [
+        [
+          "label",
+          "fill"
+        ],
+        [
+          "label_text",
+          "color"
+        ]
+      ],
+      "checks": [
+        "label_contrast"
+      ]
+    }
+  ],
+  "context": []
+}

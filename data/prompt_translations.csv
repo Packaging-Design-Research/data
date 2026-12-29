@@ -1,0 +1,220 @@
+candidate,prompt_en
+C17,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: sole editing source and comparison reference.
+Return a complete edited flat layout with the same orientation and all edges visible. Follow the compiled requirements below. Omit explanations, annotations, 3D mock-ups and additional views.
+
+Current edit: Cluster pale flowers and leaves in the lower right of the back panel, thinning toward the center and upper left. Leave a clear channel of white space.
+Requirements: Keep the entire flat outline, every fold, panel order and width ratios, flaps, glue strip and all text on its assigned panels. Show all edges at the original aspect ratio. Keep the main flower, solid foliage, brand and specifications in their original positions. Preserve the pale gray-green Camellia linework. Keep each complete pale flower head on one panel. Let only thin stems and leaf lines cross folds. Keep flower heads intact. Continue the back-panel leaf lines onto the terminal side."
+C28,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: sole editing source and comparison reference.
+Return a complete edited flat layout with the same orientation and all edges visible. Follow the compiled requirements below. Omit explanations, annotations, 3D mock-ups and additional views.
+
+Current edit: Cluster pale flowers and leaves in the lower right of the back panel, thinning toward the center and upper left. Leave a clear channel of white space.
+Requirements: Keep the entire flat outline, every fold, panel order and width ratios, flaps, glue strip and all text on its assigned panels. Show all edges at the original aspect ratio. Keep the main flower, solid foliage, brand and specifications in their original positions. Preserve the pale gray-green Camellia linework."
+C43,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: sole editing source and comparison reference.
+Return a complete edited flat layout with the same orientation and all edges visible. Follow the compiled requirements below. Omit explanations, annotations, 3D mock-ups and additional views.
+
+Current edit: Place the dominant peak at the lower right of the front panel, x = 345–470 with the summit near y = 475. Use one soft, pale mist band in the lower half to link the front, side and back.
+Requirements: Keep the 1536 × 1024 canvas, all text and its position, rectangular outline and panel geometry. Preserve blue-gray and teal mountain layers, fine contours and sparse warm orange outlines. Lower the mountains on the left of the front panel to leave clear space around the existing brand and product name. Join both edges across each fold and keep a single unbranched band. Taper the mist naturally to an endpoint within the back panel."
+C56,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: sole editing source and comparison reference.
+Return a complete edited flat layout with the same orientation and all edges visible. Follow the compiled requirements below. Omit explanations, annotations, 3D mock-ups and additional views.
+
+Current edit: Place the dominant peak at the lower right of the front panel, x = 345–470 with the summit near y = 475. Use one soft, pale mist band in the lower half to link the front, side and back.
+Requirements: Keep the 1536 × 1024 canvas, all text and its position, rectangular outline and panel geometry. Preserve blue-gray and teal mountain layers, fine contours and sparse warm orange outlines. Lower the mountains on the left of the front panel to leave clear space around the existing brand and product name. Join both edges across each fold and keep a single unbranched band. Taper the mist naturally to an endpoint within the back panel."
+C71,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: sole editing source and comparison reference.
+Return a complete edited flat layout with the same orientation and all edges visible. Follow the compiled requirements below. Omit explanations, annotations, 3D mock-ups and additional views.
+
+Current edit: Place the dominant peak at the lower right of the front panel, x = 345–470 with the summit near y = 475. Use one soft, pale mist band in the lower half to link the front, side and back.
+Requirements: Keep the 1536 × 1024 canvas, all text and its position, rectangular outline and panel geometry. Preserve blue-gray and teal mountain layers, fine contours and sparse warm orange outlines."
+C84,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: sole editing source and comparison reference.
+Return a complete edited flat layout with the same orientation and all edges visible. Follow the compiled requirements below. Omit explanations, annotations, 3D mock-ups and additional views.
+
+Current edit: Cluster pale flowers and leaves in the lower right of the back panel, thinning toward the center and upper left. Leave a clear channel of white space.
+Requirements: Keep the entire flat outline, every fold, panel order and width ratios, flaps, glue strip and all text on its assigned panels. Show all edges at the original aspect ratio. Keep the main flower, solid foliage, brand and specifications in their original positions. Preserve the pale gray-green Camellia linework. Keep each complete pale flower head on one panel. Let only thin stems and leaf lines cross folds. Keep flower heads intact. Continue the back-panel leaf lines onto the terminal side."
+N19,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: edit the single candidate from the preceding round.
+Input image 2: use the original reference only to check structure, wording, fixed and preserved elements.
+Return one complete edited flat layout with all edges visible, without explanations, figure numbers, 3D mock-ups or additional views.
+Common geometry: 1536 × 1024 px. front x = 42–489, first side x = 489–703, back x = 703–1108, terminal side x = 1108–1384, glue flap x = 1384–1493. Outer frame y = 104–921. Horizontal folds at y = 154 and 847. Use original coordinates, orientation and aspect ratio. Edit image 1 and use image 2 to check the original structure and copy. Follow the compiled requirements below.
+
+Correction focus: Join both edges across each fold and keep a single unbranched band. Taper the mist naturally to an endpoint within the back panel. Place the dominant peak in the lower right of the front panel, x = 345–470 with the summit near y = 475. Make the side and back mountains lower and more expansive.
+Current edit: Place the dominant peak in the lower right of the front panel, x = 345–470 with the summit near y = 475. Make the side and back mountains lower and more expansive. Use one soft, pale mist band in the lower half to link the front, side and back.
+Requirements: Keep the 1536 × 1024 canvas, all text and its position, rectangular outline and panel geometry. Preserve blue-gray and teal mountain layers, fine contours and sparse warm orange outlines. Lower the mountains on the left of the front panel to leave clear space around the existing brand and product name. Join both edges across each fold and keep a single unbranched band. Taper the mist naturally to an endpoint within the back panel."
+N26,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: edit the single candidate from the preceding round.
+Input image 2: use the original reference only to check structure, wording, fixed and preserved elements.
+Return one complete edited flat layout with all edges visible, without explanations, figure numbers, 3D mock-ups or additional views.
+Common geometry: 1672 × 941 px. front x = 64–528, first side x = 528–722, back x = 722–1250, terminal side x = 1250–1463, glue flap x = 1463–1607. Outer frame y = 63–876. Horizontal folds at y = 124 and 781. Use original coordinates, orientation and aspect ratio. Edit image 1 and use image 2 to check the original structure and copy. Follow the compiled requirements below.
+
+Correction focus: Keep each complete pale flower head on one panel. Let only thin stems and leaf lines cross folds. Keep flower heads intact.
+Current edit: Cluster pale flowers and leaves in the lower right of the back panel, thinning toward the center and upper left. Leave a clear channel of white space.
+Requirements: Keep the entire flat outline, every fold, panel order and width ratios, flaps, glue strip and all text on its assigned panels. Show all edges at the original aspect ratio. Keep the main flower, solid foliage, brand and specifications in their original positions. Preserve the pale gray-green Camellia linework. Keep each complete pale flower head on one panel. Let only thin stems and leaf lines cross folds. Keep flower heads intact. Continue the back-panel leaf lines onto the terminal side."
+N47,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: edit the single candidate from the preceding round.
+Input image 2: use the original reference only to check structure, wording, fixed and preserved elements.
+Return one complete edited flat layout with all edges visible, without explanations, figure numbers, 3D mock-ups or additional views.
+Common geometry: 1536 × 1024 px. front x = 42–489, first side x = 489–703, back x = 703–1108, terminal side x = 1108–1384, glue flap x = 1384–1493. Outer frame y = 104–921. Horizontal folds at y = 154 and 847. Use original coordinates, orientation and aspect ratio. Edit image 1 and use image 2 to check the original structure and copy. Follow the compiled requirements below.
+
+Correction focus: Place the dominant peak in the lower right of the front panel, x = 345–470 with the summit near y = 475. Make the side and back mountains lower and more expansive.
+Current edit: Place the dominant peak in the lower right of the front panel, x = 345–470 with the summit near y = 475. Make the side and back mountains lower and more expansive. Use one soft, pale mist band in the lower half to link the front, side and back.
+Requirements: Keep the 1536 × 1024 canvas, all text and its position, rectangular outline and panel geometry. Preserve blue-gray and teal mountain layers, fine contours and sparse warm orange outlines."
+N62,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: edit the single candidate from the preceding round.
+Input image 2: use the original reference only to check structure, wording, fixed and preserved elements.
+Return one complete edited flat layout with all edges visible, without explanations, figure numbers, 3D mock-ups or additional views.
+Common geometry: 1672 × 941 px. front x = 64–528, first side x = 528–722, back x = 722–1250, terminal side x = 1250–1463, glue flap x = 1463–1607. Outer frame y = 63–876. Horizontal folds at y = 124 and 781. Use original coordinates, orientation and aspect ratio. Edit image 1 and use image 2 to check the original structure and copy. Follow the compiled requirements below.
+
+Current edit: Cluster pale flowers and leaves in the lower right of the back panel, thinning toward the center and upper left. Leave a clear channel of white space.
+Requirements: Keep the entire flat outline, every fold, panel order and width ratios, flaps, glue strip and all text on its assigned panels. Show all edges at the original aspect ratio. Keep the main flower, solid foliage, brand and specifications in their original positions. Preserve the pale gray-green Camellia linework."
+N83,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: edit the single candidate from the preceding round.
+Input image 2: use the original reference only to check structure, wording, fixed and preserved elements.
+Return one complete edited flat layout with all edges visible, without explanations, figure numbers, 3D mock-ups or additional views.
+Common geometry: 1672 × 941 px. front x = 64–528, first side x = 528–722, back x = 722–1250, terminal side x = 1250–1463, glue flap x = 1463–1607. Outer frame y = 63–876. Horizontal folds at y = 124 and 781. Use original coordinates, orientation and aspect ratio. Edit image 1 and use image 2 to check the original structure and copy. Follow the compiled requirements below.
+
+Correction focus: Keep each complete pale flower head on one panel. Let only thin stems and leaf lines cross folds. Keep flower heads intact.
+Current edit: Cluster pale flowers and leaves in the lower right of the back panel, thinning toward the center and upper left. Leave a clear channel of white space.
+Requirements: Keep the entire flat outline, every fold, panel order and width ratios, flaps, glue strip and all text on its assigned panels. Show all edges at the original aspect ratio. Keep the main flower, solid foliage, brand and specifications in their original positions. Preserve the pale gray-green Camellia linework. Keep each complete pale flower head on one panel. Let only thin stems and leaf lines cross folds. Keep flower heads intact. Continue the back-panel leaf lines onto the terminal side."
+N95,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: edit the single candidate from the preceding round.
+Input image 2: use the original reference only to check structure, wording, fixed and preserved elements.
+Return one complete edited flat layout with all edges visible, without explanations, figure numbers, 3D mock-ups or additional views.
+Common geometry: 1536 × 1024 px. front x = 42–489, first side x = 489–703, back x = 703–1108, terminal side x = 1108–1384, glue flap x = 1384–1493. Outer frame y = 104–921. Horizontal folds at y = 154 and 847. Use original coordinates, orientation and aspect ratio. Edit image 1 and use image 2 to check the original structure and copy. Follow the compiled requirements below.
+
+Correction focus: Taper the mist naturally to an endpoint within the back panel. Place the dominant peak in the lower right of the front panel, x = 345–470 with the summit near y = 475. Make the side and back mountains lower and more expansive.
+Current edit: Place the dominant peak in the lower right of the front panel, x = 345–470 with the summit near y = 475. Make the side and back mountains lower and more expansive. Use one soft, pale mist band in the lower half to link the front, side and back.
+Requirements: Keep the 1536 × 1024 canvas, all text and its position, rectangular outline and panel geometry. Preserve blue-gray and teal mountain layers, fine contours and sparse warm orange outlines. Lower the mountains on the left of the front panel to leave clear space around the existing brand and product name. Join both edges across each fold and keep a single unbranched band. Taper the mist naturally to an endpoint within the back panel."
+P16,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: sole source for editing and first-round comparison.
+Return one complete edited flat packaging layout without explanations, figure numbers, mock-ups or extra views.
+Common geometry: 1536 × 1024 px. front x = 48–480, first side x = 480–680, back x = 680–1120, terminal side x = 1120–1360, glue flap x = 1360–1488. Outer frame y = 100–924. Horizontal folds at y = 160 and 850. Show every edge. Follow the compiled requirements below.
+
+Current edit: Move the single intact flower head to the lower right of the back panel, with its center at x = 1000–1060 and y = 690–750. Retain its size.
+Unchanged description: Keep the pale cream label. Median RGB in both predefined blank regions must be within 12 per channel of #F7F1E3 (247, 241, 227). Preserve the label frame, shape and position.
+Requirements: Preserve all outer edges, folds, panel dimensions, text and text positions. Keep all Chinese and English characters inside the label. Preserve the cream ground, gray-green linework and the position and size of the main flower and foliage on the front. Keep the label text dark green."
+P19,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: sole source for editing and first-round comparison.
+Return one complete edited flat packaging layout without explanations, figure numbers, mock-ups or extra views.
+Common geometry: 1536 × 1024 px. front x = 48–480, first side x = 480–680, back x = 680–1120, terminal side x = 1120–1360, glue flap x = 1360–1488. Outer frame y = 100–924. Horizontal folds at y = 160 and 850. Show every edge. Follow the compiled requirements below.
+
+Current edit: Lower the front skyline so the tallest building ends at y = 590–630. Keep distinct building heights.
+Unchanged description: Keep the single horizontal warm orange route near y = 790 from the front across the first side to the back.
+Requirements: Keep the outer frame, folds, panel geometry and all text in its original position. Keep the blue-gray buildings, pale gray background and warm orange path. Preserve skyline width, window shapes and the baseline at y = 760. Keep the buildings clear of the brand, product name and specifications. Keep at least 5 px between the route and the building silhouettes on every panel. Do not cross or cover buildings."
+P37,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: sole source for editing and first-round comparison.
+Return one complete edited flat packaging layout without explanations, figure numbers, mock-ups or extra views.
+Common geometry: 1536 × 1024 px. front x = 48–480, first side x = 480–680, back x = 680–1120, terminal side x = 1120–1360, glue flap x = 1360–1488. Outer frame y = 100–924. Horizontal folds at y = 160 and 850. Show every edge. Follow the compiled requirements below.
+
+Current edit: Lower the front skyline so the tallest building ends at y = 590–630. Keep distinct building heights.
+Unchanged description: Keep the single horizontal warm orange route near y = 790 from the front across the first side to the back.
+Requirements: Keep the outer frame, folds, panel geometry and all text in its original position. Keep the blue-gray buildings, pale gray background and warm orange path. Preserve skyline width, window shapes and the baseline at y = 760. Keep the buildings clear of the brand, product name and specifications. Keep at least 5 px between the route and the building silhouettes on every panel. Do not cross or cover buildings.
+Full preservation checklist: Join the route at x = 480 and 680. Keep a single unbranched line 9 ± 1 px wide with visible folds above it. End the route inside the back panel at x = 1000–1100 and keep it out of the terminal side beyond x = 1120. Leave at least 5 px between the route and the visible contours of all brand, product and specification text."
+P43,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: sole source for editing and first-round comparison.
+Return one complete edited flat packaging layout without explanations, figure numbers, mock-ups or extra views.
+Common geometry: 1536 × 1024 px. front x = 48–480, first side x = 480–680, back x = 680–1120, terminal side x = 1120–1360, glue flap x = 1360–1488. Outer frame y = 100–924. Horizontal folds at y = 160 and 850. Show every edge. Follow the compiled requirements below.
+
+Current edit: Move the single intact flower head to the lower right of the back panel, with its center at x = 1000–1060 and y = 690–750. Retain its size.
+Unchanged description: Keep the pale cream label. Median RGB in both predefined blank regions must be within 12 per channel of #F7F1E3 (247, 241, 227). Preserve the label frame, shape and position.
+Requirements: Preserve all outer edges, folds, panel dimensions, text and text positions. Keep all Chinese and English characters inside the label. Preserve the cream ground, gray-green linework and the position and size of the main flower and foliage on the front. Keep the label text dark green. Keep the complete flower head within the back panel. Keep the whole flower head clear of folds. Only thin stems and leaf lines may cross folds.
+Full preservation checklist: Keep the sRGB luminance contrast between the label and the dark green Chinese and English product names at least 4.5:1. Keep all glyphs intact and legible."
+P45,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: sole source for editing and first-round comparison.
+Return one complete edited flat packaging layout without explanations, figure numbers, mock-ups or extra views.
+Common geometry: 1536 × 1024 px. front x = 48–480, first side x = 480–680, back x = 680–1120, terminal side x = 1120–1360, glue flap x = 1360–1488. Outer frame y = 100–924. Horizontal folds at y = 160 and 850. Show every edge. Follow the compiled requirements below.
+
+Current edit: Move the front product-name card down with both language versions. Place its center at x = 220–260 and y = 731–742. Keep its original size of 260 × 82 px.
+Unchanged description: Keep the single horizontal ribbon near y = 800 on the lower edge, running from the front across the first side to the back and ending at x = 1060–1100.
+Requirements: Preserve the frame, folds, panel geometry, text and panel assignments. Keep the brand and specifications in place. Preserve the off-white ground and terracotta, mustard and gray-green geometric style. Keep the circles, rectangles and triangles unchanged in size, position and color. Preserve the card size, font and shape."
+P49,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: sole source for editing and first-round comparison.
+Return one complete edited flat packaging layout without explanations, figure numbers, mock-ups or extra views.
+Common geometry: 1536 × 1024 px. front x = 48–480, first side x = 480–680, back x = 680–1120, terminal side x = 1120–1360, glue flap x = 1360–1488. Outer frame y = 100–924. Horizontal folds at y = 160 and 850. Show every edge. Follow the compiled requirements below.
+
+Current edit: Move the front product-name card down with both language versions. Place its center at x = 220–260 and y = 731–742. Keep its original size of 260 × 82 px.
+Unchanged description: Keep the single horizontal ribbon near y = 800 on the lower edge, running from the front across the first side to the back and ending at x = 1060–1100.
+Requirements: Preserve the frame, folds, panel geometry, text and panel assignments. Keep the brand and specifications in place. Preserve the off-white ground and terracotta, mustard and gray-green geometric style. Keep the circles, rectangles and triangles unchanged in size, position and color. Preserve the card size, font and shape. Keep the whole product-name card on the front panel. Keep the card clear of the brand, specifications and main shapes. Avoid overlap. Keep at least 8 px of clear space between visible card and ribbon contours.
+Full preservation checklist: Keep the centerline continuous at x = 480 and 680. Maintain a single unbranched ribbon 12 ± 2 px wide with visible fold lines above it. End the ribbon on the back panel at x = 1000–1100, clear of the terminal side. Leave at least 2 px between the ribbon and the outlines of the main circles, rectangles and triangles. Do not cover the shapes."
+P66,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: sole source for editing and first-round comparison.
+Return one complete edited flat packaging layout without explanations, figure numbers, mock-ups or extra views.
+Common geometry: 1536 × 1024 px. front x = 48–480, first side x = 480–680, back x = 680–1120, terminal side x = 1120–1360, glue flap x = 1360–1488. Outer frame y = 100–924. Horizontal folds at y = 160 and 850. Show every edge. Follow the compiled requirements below.
+
+Current edit: Lower the front skyline so the tallest building ends at y = 590–630. Keep distinct building heights.
+Unchanged description: Keep the single horizontal warm orange route near y = 790 from the front across the first side to the back.
+Requirements: Keep the outer frame, folds, panel geometry and all text in its original position. Keep the blue-gray buildings, pale gray background and warm orange path. Preserve skyline width, window shapes and the baseline at y = 760."
+P71,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: sole source for editing and first-round comparison.
+Return one complete edited flat packaging layout without explanations, figure numbers, mock-ups or extra views.
+Common geometry: 1536 × 1024 px. front x = 48–480, first side x = 480–680, back x = 680–1120, terminal side x = 1120–1360, glue flap x = 1360–1488. Outer frame y = 100–924. Horizontal folds at y = 160 and 850. Show every edge. Follow the compiled requirements below.
+
+Current edit: Move the front product-name card down with both language versions. Place its center at x = 220–260 and y = 731–742. Keep its original size of 260 × 82 px.
+Unchanged description: Keep the single horizontal ribbon near y = 800 on the lower edge, running from the front across the first side to the back and ending at x = 1060–1100.
+Requirements: Preserve the frame, folds, panel geometry, text and panel assignments. Keep the brand and specifications in place. Preserve the off-white ground and terracotta, mustard and gray-green geometric style. Keep the circles, rectangles and triangles unchanged in size, position and color. Preserve the card size, font and shape. Keep the whole product-name card on the front panel. Keep the card clear of the brand, specifications and main shapes. Avoid overlap. Keep at least 8 px of clear space between visible card and ribbon contours."
+P87,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: sole source for editing and first-round comparison.
+Return one complete edited flat packaging layout without explanations, figure numbers, mock-ups or extra views.
+Common geometry: 1536 × 1024 px. front x = 48–480, first side x = 480–680, back x = 680–1120, terminal side x = 1120–1360, glue flap x = 1360–1488. Outer frame y = 100–924. Horizontal folds at y = 160 and 850. Show every edge. Follow the compiled requirements below.
+
+Current edit: Move the single intact flower head to the lower right of the back panel, with its center at x = 1000–1060 and y = 690–750. Retain its size.
+Unchanged description: Keep the pale cream label. Median RGB in both predefined blank regions must be within 12 per channel of #F7F1E3 (247, 241, 227). Preserve the label frame, shape and position.
+Requirements: Preserve all outer edges, folds, panel dimensions, text and text positions. Keep all Chinese and English characters inside the label. Preserve the cream ground, gray-green linework and the position and size of the main flower and foliage on the front. Keep the label text dark green. Keep the complete flower head within the back panel. Keep the whole flower head clear of folds. Only thin stems and leaf lines may cross folds."
+Q18,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: edit only the previous candidate.
+Input image 2: use the original only to check structure, fixed text, font, original dimensions and preserved features.
+Return one complete edited flat layout without explanations, figure numbers, 3D mock-ups or extra views.
+Common geometry: 1536 × 1024 px. front x = 48–480, first side x = 480–680, back x = 680–1120, terminal side x = 1120–1360, glue flap x = 1360–1488. Outer frame y = 100–924. Horizontal folds at y = 160 and 850. Show every edge. Keep the orientation and proportions of image 1. Follow the compiled requirements below.
+
+Correction focus: Preserve the off-white ground and terracotta, mustard and gray-green geometric style. Keep the circles, rectangles and triangles unchanged in size, position and color. Preserve the card size, font and shape.
+Current edit: Treat the card and both language versions as a unit. Keep its center if it already lies in x = 220–260 and y = 731–742, or move it into that region. Restore and preserve the original 260 × 82 px dimensions, font and shape.
+Unchanged description: Keep the single horizontal ribbon near y = 800 on the lower edge, running from the front across the first side to the back and ending at x = 1060–1100.
+Requirements: Preserve the frame, folds, panel geometry, text and panel assignments. Keep the brand and specifications in place. Preserve the off-white ground and terracotta, mustard and gray-green geometric style. Keep the circles, rectangles and triangles unchanged in size, position and color. Preserve the card size, font and shape."
+Q62,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: edit only the previous candidate.
+Input image 2: use the original only to check structure, fixed text, font, original dimensions and preserved features.
+Return one complete edited flat layout without explanations, figure numbers, 3D mock-ups or extra views.
+Common geometry: 1536 × 1024 px. front x = 48–480, first side x = 480–680, back x = 680–1120, terminal side x = 1120–1360, glue flap x = 1360–1488. Outer frame y = 100–924. Horizontal folds at y = 160 and 850. Show every edge. Keep the orientation and proportions of image 1. Follow the compiled requirements below.
+
+Correction focus: Preserve the off-white ground and terracotta, mustard and gray-green geometric style. Keep the circles, rectangles and triangles unchanged in size, position and color. Preserve the card size, font and shape. Treat the card and both language versions as a unit. Keep its center if it already lies in x = 220–260 and y = 731–742, or move it into that region. Restore and preserve the original 260 × 82 px dimensions, font and shape.
+Current edit: Treat the card and both language versions as a unit. Keep its center if it already lies in x = 220–260 and y = 731–742, or move it into that region. Restore and preserve the original 260 × 82 px dimensions, font and shape.
+Unchanged description: Keep the single horizontal ribbon near y = 800 on the lower edge, running from the front across the first side to the back and ending at x = 1060–1100.
+Requirements: Preserve the frame, folds, panel geometry, text and panel assignments. Keep the brand and specifications in place. Preserve the off-white ground and terracotta, mustard and gray-green geometric style. Keep the circles, rectangles and triangles unchanged in size, position and color. Preserve the card size, font and shape. Keep the whole product-name card on the front panel. Keep the card clear of the brand, specifications and main shapes. Avoid overlap. Keep at least 8 px of clear space between visible card and ribbon contours.
+Full preservation checklist: Keep the centerline continuous at x = 480 and 680. Maintain a single unbranched ribbon 12 ± 2 px wide with visible fold lines above it. End the ribbon on the back panel at x = 1000–1100, clear of the terminal side. Leave at least 2 px between the ribbon and the outlines of the main circles, rectangles and triangles. Do not cover the shapes."
+Q85,"Use case: precise-object-edit
+Asset type: flat packaging dieline
+Input image 1: edit only the previous candidate.
+Input image 2: use the original only to check structure, fixed text, font, original dimensions and preserved features.
+Return one complete edited flat layout without explanations, figure numbers, 3D mock-ups or extra views.
+Common geometry: 1536 × 1024 px. front x = 48–480, first side x = 480–680, back x = 680–1120, terminal side x = 1120–1360, glue flap x = 1360–1488. Outer frame y = 100–924. Horizontal folds at y = 160 and 850. Show every edge. Keep the orientation and proportions of image 1. Follow the compiled requirements below.
+
+Correction focus: Preserve the off-white ground and terracotta, mustard and gray-green geometric style. Keep the circles, rectangles and triangles unchanged in size, position and color. Preserve the card size, font and shape.
+Current edit: Treat the card and both language versions as a unit. Keep its center if it already lies in x = 220–260 and y = 731–742, or move it into that region. Restore and preserve the original 260 × 82 px dimensions, font and shape.
+Unchanged description: Keep the single horizontal ribbon near y = 800 on the lower edge, running from the front across the first side to the back and ending at x = 1060–1100.
+Requirements: Preserve the frame, folds, panel geometry, text and panel assignments. Keep the brand and specifications in place. Preserve the off-white ground and terracotta, mustard and gray-green geometric style. Keep the circles, rectangles and triangles unchanged in size, position and color. Preserve the card size, font and shape. Keep the whole product-name card on the front panel. Keep the card clear of the brand, specifications and main shapes. Avoid overlap. Keep at least 8 px of clear space between visible card and ribbon contours."

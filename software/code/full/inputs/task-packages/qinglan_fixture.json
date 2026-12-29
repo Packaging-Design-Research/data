@@ -1,0 +1,255 @@
+{
+  "schema": "task-package-v1",
+  "example_note": "格式样例：由既有归档案例导出；真实使用时在生成前填写冻结信息并由责任人确认",
+  "task_label": "青岚山形与雾带",
+  "freeze": {
+    "frozen_at": "示例：生成前填写（ISO时间）",
+    "frozen_by": "示例：责任人编号",
+    "version": "v1"
+  },
+  "comparison_basis": {
+    "note": "比较基准身份在会话初始化时以AssetIdentity传入；此处记录其说明",
+    "ref_key": "04-E"
+  },
+  "nodes": {
+    "mountain": [
+      "brand_clearance",
+      "layout",
+      "style"
+    ],
+    "mist_band": [
+      "endpoint",
+      "fold_continuity",
+      "path"
+    ],
+    "brand": [
+      "content",
+      "position"
+    ],
+    "package": [
+      "geometry"
+    ],
+    "back": [
+      "boundary"
+    ],
+    "fold": [
+      "boundary"
+    ]
+  },
+  "clauses": {
+    "geometry": {
+      "id": "geometry",
+      "text": "精确保留原图1536×1024画幅、全部文字及文字原位置、矩形外框与面板几何。",
+      "keys": [
+        [
+          "brand",
+          "content"
+        ],
+        [
+          "brand",
+          "position"
+        ],
+        [
+          "package",
+          "geometry"
+        ]
+      ],
+      "source": {
+        "type": "archive",
+        "path": "manuscript/working-v11/supplement-S1/prompts/04-E.txt"
+      },
+      "criterion": {
+        "reference_basis": "S1中04-E的唯一编辑参考图；路径为manuscript/working-v11/supplement-S1/references/5EA34AEB8CFAAE4E/IG-B03-R1-04_proof.png；方向与位置依据当前条目原句，由外部观察核查",
+        "requirements": [
+          "对照指定参考图，全部外边界及面板折线保持",
+          "对照指定参考图，原有文字及其对应面保持",
+          "对照指定参考图，全部文字原位置保持"
+        ]
+      }
+    },
+    "mountain_style": {
+      "id": "mountain_style",
+      "text": "保持原图蓝灰青绿层叠色块、细密顺势等高线和极少暖橙勾边，",
+      "keys": [
+        [
+          "mountain",
+          "style"
+        ]
+      ],
+      "source": {
+        "type": "archive",
+        "path": "manuscript/working-v11/supplement-S1/prompts/04-E.txt"
+      },
+      "criterion": {
+        "reference_basis": "S1中04-E的唯一编辑参考图；路径为manuscript/working-v11/supplement-S1/references/5EA34AEB8CFAAE4E/IG-B03-R1-04_proof.png；方向与位置依据当前条目原句，由外部观察核查",
+        "requirements": [
+          "蓝灰青绿层叠色块保持",
+          "细密顺势等高线保持",
+          "暖橙勾边维持少量"
+        ]
+      }
+    },
+    "target_mountain_layout": {
+      "id": "target_mountain_layout",
+      "text": "将主要高峰集中到正面内的右下部x345至470区域，峰顶约y475；",
+      "keys": [
+        [
+          "mountain",
+          "layout"
+        ]
+      ],
+      "source": {
+        "type": "archive",
+        "path": "manuscript/working-v11/supplement-S1/prompts/04-E.txt"
+      },
+      "criterion": {
+        "reference_basis": "S1中04-E的唯一编辑参考图；路径为manuscript/working-v11/supplement-S1/references/5EA34AEB8CFAAE4E/IG-B03-R1-04_proof.png；方向与位置依据当前条目原句，由外部观察核查",
+        "requirements": [
+          "主要高峰落在正面右下的指定横向区域",
+          "峰顶位于提示所指定的约略纵向位置"
+        ]
+      }
+    },
+    "target_band_path": {
+      "id": "target_band_path",
+      "text": "以一条柔和浅色雾带沿下半部连接正面、侧面、背面，",
+      "keys": [
+        [
+          "mist_band",
+          "path"
+        ]
+      ],
+      "source": {
+        "type": "archive",
+        "path": "manuscript/working-v11/supplement-S1/prompts/04-E.txt"
+      },
+      "criterion": {
+        "reference_basis": "S1中04-E的唯一编辑参考图；路径为manuscript/working-v11/supplement-S1/references/5EA34AEB8CFAAE4E/IG-B03-R1-04_proof.png；方向与位置依据当前条目原句，由外部观察核查",
+        "requirements": [
+          "浅色雾带位于下半部",
+          "雾带连接正面、侧面和背面"
+        ]
+      }
+    },
+    "brand_clearance": {
+      "id": "brand_clearance",
+      "text": "正面左侧山形压低，留出原有品牌、品名文字。",
+      "keys": [
+        [
+          "mountain",
+          "brand_clearance"
+        ]
+      ],
+      "source": {
+        "type": "archive",
+        "path": "manuscript/working-v11/supplement-S1/prompts/04-E.txt"
+      },
+      "criterion": {
+        "reference_basis": "S1中04-E的唯一编辑参考图；路径为manuscript/working-v11/supplement-S1/references/5EA34AEB8CFAAE4E/IG-B03-R1-04_proof.png；方向与位置依据当前条目原句，由外部观察核查",
+        "requirements": [
+          "正面左侧山形压低",
+          "原有品牌及品名文字周围留出空间"
+        ]
+      }
+    },
+    "fold_continuity": {
+      "id": "fold_continuity",
+      "text": "每道折线处上下边缘接合，只有一条主带，无分叉，",
+      "keys": [
+        [
+          "mist_band",
+          "fold_continuity"
+        ]
+      ],
+      "source": {
+        "type": "archive",
+        "path": "manuscript/working-v11/supplement-S1/prompts/04-E.txt"
+      },
+      "criterion": {
+        "reference_basis": "S1中04-E的唯一编辑参考图；路径为manuscript/working-v11/supplement-S1/references/5EA34AEB8CFAAE4E/IG-B03-R1-04_proof.png；方向与位置依据当前条目原句，由外部观察核查",
+        "requirements": [
+          "每道折线两侧雾带上下边缘接合",
+          "仅一条主带且无分叉"
+        ]
+      }
+    },
+    "back_endpoint": {
+      "id": "back_endpoint",
+      "text": "至背面内自然变细收束。",
+      "keys": [
+        [
+          "mist_band",
+          "endpoint"
+        ]
+      ],
+      "source": {
+        "type": "archive",
+        "path": "manuscript/working-v11/supplement-S1/prompts/04-E.txt"
+      },
+      "criterion": {
+        "reference_basis": "S1中04-E的唯一编辑参考图；路径为manuscript/working-v11/supplement-S1/references/5EA34AEB8CFAAE4E/IG-B03-R1-04_proof.png；方向与位置依据当前条目原句，由外部观察核查",
+        "requirements": [
+          "雾带在背面内部变细并收束"
+        ]
+      }
+    }
+  },
+  "targets": {
+    "mountain.layout": "target_mountain_layout",
+    "mist_band.path": "target_band_path"
+  },
+  "fixed": [
+    "geometry"
+  ],
+  "keep": [
+    "mountain_style"
+  ],
+  "relations": [
+    {
+      "id": "avoid_brand",
+      "subject": "mountain",
+      "kind": "avoids",
+      "object": "brand",
+      "dependencies": [
+        [
+          "mountain",
+          "layout"
+        ]
+      ],
+      "checks": [
+        "brand_clearance"
+      ]
+    },
+    {
+      "id": "cross_fold",
+      "subject": "mist_band",
+      "kind": "crosses",
+      "object": "fold",
+      "dependencies": [
+        [
+          "mist_band",
+          "path"
+        ]
+      ],
+      "checks": [
+        "fold_continuity"
+      ]
+    },
+    {
+      "id": "ends_back",
+      "subject": "mist_band",
+      "kind": "contained_by",
+      "object": "back",
+      "dependencies": [
+        [
+          "mist_band",
+          "path"
+        ]
+      ],
+      "checks": [
+        "back_endpoint"
+      ]
+    }
+  ],
+  "context": []
+}
