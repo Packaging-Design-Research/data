@@ -1,7 +1,7 @@
 """Workflow-layer tests on logical inputs; no generated or newly evaluated images.
 
-测试真值均为显式逻辑输入，不描述为图像判断。每个测试对应 docs/修改必要性与范围.md
-第4.1节 W4 列出的新风险。
+All truth values in this suite are explicit logical test inputs rather than image
+judgments, verifying workflow isolation, binding, release, and audit invariants.
 """
 
 from __future__ import annotations
@@ -30,12 +30,12 @@ from revision_workflow import (  # noqa: E402
     summarize_records,
 )
 
-BASE = AssetIdentity("task_base", "inputs/base/青岚结构母图.png", "5EA34AEB8CFAAE4E25676B4EB491D62D70898753EACDE131707A0512CCAB054E")
-ALL_PASS_QINGLAN = {cid: Status.PASS for cid in build_evaluation_catalog(cases()["青岚山形与雾带"])}
-ALL_PASS_CAMELLIA = {cid: Status.PASS for cid in build_evaluation_catalog(cases()["山茶纹样密度"])}
+BASE = AssetIdentity("task_base", "inputs/base/qinglan_source.png", "5EA34AEB8CFAAE4E25676B4EB491D62D70898753EACDE131707A0512CCAB054E")
+ALL_PASS_QINGLAN = {cid: Status.PASS for cid in build_evaluation_catalog(cases()["qinglan"])}
+ALL_PASS_CAMELLIA = {cid: Status.PASS for cid in build_evaluation_catalog(cases()["camellia"])}
 
 
-def make_session(strategy=Strategy.RELATION_CONSTRAINED, case="青岚山形与雾带", budget=2, **kw):
+def make_session(strategy=Strategy.RELATION_CONSTRAINED, case="qinglan", budget=2, **kw):
     return WorkflowSession(
         cases()[case],
         task_label=case,
@@ -56,27 +56,27 @@ def one_candidate_file(tmp: Path, name="candidate.png") -> Path:
 
 class CatalogTests(unittest.TestCase):
     def test_evaluation_catalog_is_strategy_independent_and_complete(self):
-        """统一口径：目录含H、K、全部关系检查与全部目标，不随策略变化。"""
-        task = cases()["青岚山形与雾带"]
+        """Catalog contains H, K, all relation checks, and all targets regardless of strategy."""
+        task = cases()["qinglan"]
         catalog = build_evaluation_catalog(task)
         expected = {c.id for c in (*task.fixed, *task.keep, *(c for r in task.relations for c in r.checks), *task.targets.values())}
         self.assertEqual(set(catalog), expected)
-        self.assertIn("back_endpoint", catalog)  # 未激活关系也在任务级判据内
+        self.assertIn("back_endpoint", catalog)  # Unactivated relations remain in the task-level catalog
         self.assertIn("target_band_path", catalog)
         self.assertEqual(catalog, build_evaluation_catalog(task))
 
     def test_conflicting_clause_identity_rejected(self):
-        task = cases()["青岚山形与雾带"]
+        task = cases()["qinglan"]
         from dataclasses import replace
         from constraint_revision import Clause, Criterion, Source
-        dup = Clause("mountain_style", "另一种冲突文本", frozenset(), Source("p", "x"), Criterion("b", ("r",)))
+        dup = Clause("mountain_style", "conflicting clause text", frozenset(), Source("p", "x"), Criterion("b", ("r",)))
         with self.assertRaises(ValueError):
             build_evaluation_catalog(replace(task, keep=(*task.keep, dup)))
 
 
 class BindingTests(unittest.TestCase):
     def test_unknown_clause_inspection_rejected(self):
-        """来源错误/条款错配：核查引用未知条款必须拒绝。"""
+        """Reject inspections referencing an unknown clause ID."""
         session = make_session()
         session.compile_round(frozenset({("mountain", "layout")}))
         with tempfile.TemporaryDirectory() as tmp:
@@ -85,14 +85,14 @@ class BindingTests(unittest.TestCase):
                 session.record_inspection(1, c.candidate_id, {"no_such_clause": "pass"}, inspector="human:T01")
 
     def test_inspection_of_unregistered_candidate_rejected(self):
-        """候选/轮次错配：未登记候选的核查必须拒绝。"""
+        """Reject inspections targeting an unregistered candidate ID."""
         session = make_session()
         session.compile_round(frozenset({("mountain", "layout")}))
         with self.assertRaisesRegex(WorkflowError, "No such candidate"):
             session.record_inspection(1, "C999", {}, inspector="human:T01")
 
     def test_missing_observation_stays_unknown_and_blocks_accept(self):
-        """UNKNOWN遗漏：未提供观察的条款保持UNKNOWN，不得计为PASS。"""
+        """Missing observations stay UNKNOWN and never count as PASS."""
         session = make_session()
         session.compile_round(frozenset({("mountain", "layout")}))
         with tempfile.TemporaryDirectory() as tmp:
@@ -102,7 +102,7 @@ class BindingTests(unittest.TestCase):
             self.assertEqual(decision.outcome, "pending")
             full = session.evaluate(1, c.candidate_id, scope="full")
             self.assertEqual(full.outcome, "pending")
-            self.assertTrue(set(full.unknown))  # 全部条款均未决
+            self.assertTrue(set(full.unknown))  # All clauses remain unresolved
 
     def test_unknown_not_counted_as_pass_in_full_scope(self):
         session = make_session()
@@ -110,46 +110,46 @@ class BindingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             c = session.register_candidate(1, str(one_candidate_file(Path(tmp))))
             observations = dict(ALL_PASS_QINGLAN)
-            observations["back_endpoint"] = Status.UNKNOWN  # 只有一项未决
+            observations["back_endpoint"] = Status.UNKNOWN  # Single unresolved item
             session.record_inspection(1, c.candidate_id, observations, inspector="human:T01")
             full = session.evaluate(1, c.candidate_id, scope="full")
             self.assertEqual(full.outcome, "pending")
             self.assertEqual(full.unknown, ("back_endpoint",))
 
     def test_full_scope_covers_unactivated_relation(self):
-        """方法内按依赖激活的检查，不能成为任务级评价的捷径：未激活关系受损必须计入失败。"""
+        """Dependency-filtered activation must not hide unactivated relation failures from full evaluation."""
         session = make_session()
-        session.compile_round(frozenset({("mountain", "layout")}))  # 仅触发avoid_brand
+        session.compile_round(frozenset({("mountain", "layout")}))  # Activates avoid_brand only
         self.assertNotIn("back_endpoint", session.rounds[0].compiled.requirements)
         with tempfile.TemporaryDirectory() as tmp:
             c = session.register_candidate(1, str(one_candidate_file(Path(tmp))))
             observations = dict(ALL_PASS_QINGLAN)
-            observations["back_endpoint"] = Status.FAIL  # 未激活关系实际受损
+            observations["back_endpoint"] = Status.FAIL  # Unactivated relation failed
             session.record_inspection(1, c.candidate_id, observations, inspector="human:T01")
             activated = session.evaluate(1, c.candidate_id)
-            self.assertEqual(activated.outcome, "accept")  # 按激活口径合格
+            self.assertEqual(activated.outcome, "accept")  # Passes activated scope
             full = session.evaluate(1, c.candidate_id, scope="full")
-            self.assertEqual(full.outcome, "reject")       # 按完整口径失败
+            self.assertEqual(full.outcome, "reject")       # Fails full scope
             self.assertIn("back_endpoint", full.failed)
 
 
 class StaleAndReleaseTests(unittest.TestCase):
     def test_stale_decision_cannot_advance_after_recompile(self):
-        """陈旧判断防线：判断绑定compile_seq；compile_seq漂移后再判断被stale检查拦截。"""
+        """Stale-decision guard: decisions bind to compile_seq and reject sequence drift."""
         session = make_session(budget=3)
         r1 = session.compile_round(frozenset({("mountain", "layout")}))
         r2 = session.compile_round(frozenset({("mist_band", "path")}))
-        self.assertGreater(r2.compile_seq, r1.compile_seq)  # 会话级单调计数
+        self.assertGreater(r2.compile_seq, r1.compile_seq)  # Session-wide monotonic counter
         with tempfile.TemporaryDirectory() as tmp:
             c = session.register_candidate(1, str(one_candidate_file(Path(tmp))))
             session.record_inspection(1, c.candidate_id, dict(ALL_PASS_QINGLAN), inspector="human:T01")
             session.evaluate(1, c.candidate_id)
-            r1.compile_seq = 99  # 直接制造状态漂移（模拟恢复导入/手工篡改）
+            r1.compile_seq = 99  # Induce state drift to verify stale-decision rejection
             with self.assertRaisesRegex(WorkflowError, "Stale decision"):
                 session.evaluate(1, c.candidate_id)
 
     def test_advance_forces_reevaluation_with_latest_inspection(self):
-        """A回归：旧accept之后新增FAIL核查，advance必须按最新核查重判并拒绝。"""
+        """Regression A: a new FAIL inspection after an earlier accept forces advance() to reject."""
         session = make_session(budget=3)
         session.compile_round(frozenset({("mountain", "layout")}))
         with tempfile.TemporaryDirectory() as tmp:
@@ -166,20 +166,20 @@ class StaleAndReleaseTests(unittest.TestCase):
             self.assertNotIn("target_mountain_layout", [x.id for x in session.task.keep])
 
     def test_advance_requires_selection_and_rejects_unqualified(self):
-        """资格、选择、确认分开：未选择不得推进；未核查（重判pending）不得推进。"""
+        """Separate eligibility, selection, and confirmation: block advance without selection or passing check."""
         session = make_session()
         session.compile_round(frozenset({("mountain", "layout")}))
         with tempfile.TemporaryDirectory() as tmp:
             c = session.register_candidate(1, str(one_candidate_file(Path(tmp))))
             with self.assertRaisesRegex(WorkflowError, "selection"):
                 session.advance(1, confirmed=frozenset({"target_mountain_layout"}))
-            session.record_inspection(1, c.candidate_id, {}, inspector="human:T01")  # 无观察→pending
+            session.record_inspection(1, c.candidate_id, {}, inspector="human:T01")  # Empty observations -> pending
             session.record_selection(1, c.candidate_id, selector="designer:D1")
             with self.assertRaisesRegex(WorkflowError, "not eligible"):
                 session.advance(1, confirmed=frozenset({"target_mountain_layout"}))
 
     def test_release_requires_explicit_confirmation_and_cannot_touch_fixed(self):
-        """非法解除：解除需显式确认；固定条件不可作为保持偏好解除。"""
+        """Invalid release: release requires explicit confirmation and cannot release fixed conditions."""
         session = make_session(budget=2)
         session.compile_round(frozenset({("mountain", "layout")}))
         with tempfile.TemporaryDirectory() as tmp:
@@ -193,7 +193,7 @@ class StaleAndReleaseTests(unittest.TestCase):
                 session.advance(1, released=frozenset({"geometry"}), release_confirmed=True)
 
     def test_stateless_strategies_reject_confirmation_but_apply_task_level_release(self):
-        """非R策略不自动组织确认（拒绝confirmed）；任务级解除事件同等适用（C）。"""
+        """Comparator strategies reject confirmations while still applying task-level releases (C)."""
         for strategy in (Strategy.LOCAL_EDIT, Strategy.FULL_CHECKLIST):
             with self.subTest(strategy=strategy):
                 session = make_session(strategy=strategy, budget=2)
@@ -209,16 +209,16 @@ class StaleAndReleaseTests(unittest.TestCase):
                     self.assertNotIn("mountain_style", [x.id for x in session.task.keep])
                     self.assertIn("mountain_style", session._released_clause_ids)
                     r2 = session.compile_round(frozenset({("mist_band", "path")}))
-                    self.assertNotIn("mountain_style", session._effective_catalog(r2))  # 已解除条款退出评价目录
+                    self.assertNotIn("mountain_style", session._effective_catalog(r2))  # Released clause exits catalog
 
 
 class FailureAndDuplicateTests(unittest.TestCase):
     def test_service_failure_recorded_append_only(self):
-        """服务失败保留记录：空返回等失败append-only登记，不覆盖。"""
+        """Service failures are logged append-only without overwriting earlier entries."""
         session = make_session()
         session.compile_round(frozenset({("mountain", "layout")}))
-        f1 = session.register_service_failure(1, "empty_return", "服务返回空列表")
-        f2 = session.register_service_failure(1, "rejected", "第二次调用被拒绝")
+        f1 = session.register_service_failure(1, "empty_return", "service returned empty list")
+        f2 = session.register_service_failure(1, "rejected", "second call rejected")
         record = session.rounds[0]
         self.assertEqual([f.failure_id for f in record.service_failures], [f1.failure_id, f2.failure_id])
         self.assertEqual(record.status, "failed_generation")
@@ -226,7 +226,7 @@ class FailureAndDuplicateTests(unittest.TestCase):
             session.register_service_failure(1, "bogus_kind", "x")
 
     def test_candidate_ids_unique_and_hashed(self):
-        """重复导入：候选身份唯一且不可复用，文件哈希按内容计算。"""
+        """Repeated registrations get unique IDs while SHA-256 hashes reflect file bytes."""
         session = make_session()
         session.compile_round(frozenset({("mountain", "layout")}))
         with tempfile.TemporaryDirectory() as tmp:
@@ -235,7 +235,7 @@ class FailureAndDuplicateTests(unittest.TestCase):
             c1 = session.register_candidate(1, str(f1))
             c2 = session.register_candidate(1, str(f2))
             self.assertNotEqual(c1.candidate_id, c2.candidate_id)
-            self.assertEqual(c1.sha256, c2.sha256)  # 相同内容→相同哈希（内容寻址）
+            self.assertEqual(c1.sha256, c2.sha256)  # Identical content -> identical hash
             f2.write_bytes(b"different")
             c3 = session.register_candidate(1, str(f2))
             self.assertNotEqual(c3.sha256, c1.sha256)
@@ -250,7 +250,7 @@ class FailureAndDuplicateTests(unittest.TestCase):
 
 class StrategySameCriterionTests(unittest.TestCase):
     def test_all_strategies_share_full_catalog_and_task_level_decision(self):
-        """所有策略接受同一套独立完整判据：同任务同观察，full口径结论一致。"""
+        """All strategies share the same full catalog and reach identical task-level decisions."""
         outcomes = {}
         for strategy in (Strategy.LOCAL_EDIT, Strategy.FULL_CHECKLIST, Strategy.RELATION_CONSTRAINED):
             with self.subTest(strategy=strategy):
@@ -264,16 +264,16 @@ class StrategySameCriterionTests(unittest.TestCase):
                     outcomes[strategy] = (catalog_ids, full.outcome, tuple(sorted(full.unknown)))
         base = outcomes[Strategy.LOCAL_EDIT]
         for strategy, value in outcomes.items():
-            self.assertEqual(value[0], base[0], f"{strategy} 判据目录不一致")
-            self.assertEqual(value[1], base[1], f"{strategy} 任务级结论不一致")
-            self.assertEqual(value[2], base[2], f"{strategy} 未决集合不一致")
+            self.assertEqual(value[0], base[0], f"{strategy} catalog mismatch")
+            self.assertEqual(value[1], base[1], f"{strategy} task-level outcome mismatch")
+            self.assertEqual(value[2], base[2], f"{strategy} unknown set mismatch")
         self.assertEqual(base[1], "accept")
 
     def test_full_checklist_prompt_includes_all_relation_clauses(self):
-        """完整清单获得同等关系知识：提示含全部关系条款（不按依赖选择）。"""
+        """Full preservation checklist includes all relation clauses without dependency filtering."""
         session = make_session(Strategy.FULL_CHECKLIST)
         r = session.compile_round(frozenset({("mountain", "layout")}))
-        task = cases()["青岚山形与雾带"]
+        task = cases()["qinglan"]
         for relation in task.relations:
             for clause in relation.checks:
                 self.assertIn(clause.text, r.compiled.prompt)
@@ -281,7 +281,7 @@ class StrategySameCriterionTests(unittest.TestCase):
     def test_local_edit_prompt_has_no_relation_clauses(self):
         session = make_session(Strategy.LOCAL_EDIT)
         r = session.compile_round(frozenset({("mountain", "layout")}))
-        task = cases()["青岚山形与雾带"]
+        task = cases()["qinglan"]
         for relation in task.relations:
             for clause in relation.checks:
                 self.assertNotIn(clause.text, r.compiled.prompt)
@@ -290,37 +290,37 @@ class StrategySameCriterionTests(unittest.TestCase):
 
 class EndToEndTests(unittest.TestCase):
     def test_full_two_round_process_compiles_exports_imports_decides_and_transfers(self):
-        """完整流程：编译→导出→登记→核查→判断→选择→确认→状态转移→下一轮→导出记录。"""
+        """End-to-end two-round workflow: compile, export, register, inspect, evaluate, select, advance, export."""
         export_root = Path(tempfile.mkdtemp())
         session = make_session(budget=2)
         r1 = session.compile_round(frozenset({("mountain", "layout")}), export_root=export_root)
         self.assertTrue(r1.request_dir and Path(r1.request_dir, "prompt.txt").is_file())
         manifest = json.loads(Path(r1.request_dir, "request-manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["strategy"], "relation_constrained")
-        self.assertEqual(manifest["service_meta_template"]["seed"], "未提供")
+        self.assertEqual(manifest["service_meta_template"]["seed"], "not_provided")
         with tempfile.TemporaryDirectory() as tmp:
-            c1 = session.register_candidate(1, str(one_candidate_file(Path(tmp))), service_meta={"service_name": "测试记录：人工导入"})
-            session.record_inspection(1, c1.candidate_id, dict(ALL_PASS_QINGLAN), inspector="human:T01", evidence_notes="逻辑测试真值")
+            c1 = session.register_candidate(1, str(one_candidate_file(Path(tmp))), service_meta={"service_name": "logical_test:manual_import"})
+            session.record_inspection(1, c1.candidate_id, dict(ALL_PASS_QINGLAN), inspector="human:T01", evidence_notes="logical test truth input")
             decision = session.evaluate(1, c1.candidate_id)
             self.assertEqual(decision.outcome, "accept")
-            session.record_selection(1, c1.candidate_id, selector="designer:D1", note="逻辑测试选择")
+            session.record_selection(1, c1.candidate_id, selector="designer:D1", note="logical test selection")
             session.advance(1, confirmed=frozenset({"target_mountain_layout"}))
-            # 跨轮状态：已确认目标进入K，下一轮以雾带路径为活动目标
+            # Cross-round state: confirmed target enters K while mist_band.path becomes the active target
             self.assertIn("target_mountain_layout", [c.id for c in session.task.keep])
             r2 = session.compile_round(frozenset({("mist_band", "path")}))
             self.assertEqual(set(r2.compiled.active_targets), {("mist_band", "path")})
-            self.assertIn("target_mountain_layout", r2.compiled.requirements)  # 作为保持条款继续核查
+            self.assertIn("target_mountain_layout", r2.compiled.requirements)  # Retained as preservation check
             c2 = session.register_candidate(2, str(one_candidate_file(Path(tmp), "c2.png")))
             self.assertEqual(c2.candidate_id, "C002")
             observations = dict(ALL_PASS_QINGLAN)
-            observations["back_endpoint"] = Status.FAIL  # 第二轮出现关系失败
+            observations["back_endpoint"] = Status.FAIL  # Relation failure in round 2
             session.record_inspection(2, c2.candidate_id, observations, inspector="human:T01")
             d2 = session.evaluate(2, c2.candidate_id)
             self.assertEqual(d2.outcome, "reject")
             self.assertIn("back_endpoint", d2.failed)
-            self.assertEqual(d2.candidate_sha256, c2.sha256)  # 判断绑定候选哈希
-            session.record_selection(2, None, selector="designer:D1", note="无合格候选，逻辑测试中止")
-            session.stop("no_qualified_candidate", note="逻辑测试：第二轮关系失败")
+            self.assertEqual(d2.candidate_sha256, c2.sha256)  # Decision binds to candidate digest
+            session.record_selection(2, None, selector="designer:D1", note="no qualified candidate in logical test")
+            session.stop("no_qualified_candidate", note="logical test: round 2 relation failure")
         record_path = session.export_record(export_root / "record.json")
         payload = json.loads(record_path.read_text(encoding="utf-8"))
         self.assertEqual(payload["evidence_class"], "logical_test")
@@ -337,7 +337,7 @@ class EndToEndTests(unittest.TestCase):
             session.record_inspection(1, c.candidate_id, dict(ALL_PASS_QINGLAN), inspector="human:T01")
             session.evaluate(1, c.candidate_id)
             session.record_selection(1, c.candidate_id, selector="designer:D1")
-            session.advance(1)  # 预算=1 → 自动停止
+            session.advance(1)  # budget=1 -> automatic stop
             self.assertEqual(session.stopped["reason"], "budget_exhausted")
             with self.assertRaises(WorkflowError):
                 session.compile_round(frozenset({("mist_band", "path")}))
@@ -347,31 +347,31 @@ class TaskPackageTests(unittest.TestCase):
     PKGS = Path(__file__).resolve().parents[1] / "inputs" / "task-packages"
 
     def test_archive_packages_rebuild_original_tasks(self):
-        """归档任务包可无损重建原Task，且archive条款通过来源原句核验。"""
+        """Archived task packages reconstruct the original Tasks and verify exact source quotations."""
         runtime_root = Path(__file__).resolve().parents[1] / "runtime"
-        for pkg, label in [("camellia_fixture.json", "山茶纹样密度"), ("qinglan_fixture.json", "青岚山形与雾带")]:
+        for pkg, label in [("camellia_fixture.json", "camellia"), ("qinglan_fixture.json", "qinglan")]:
             with self.subTest(pkg=pkg):
                 task, spec = load_task_package(self.PKGS / pkg, source_root=runtime_root)
                 self.assertEqual(task, cases()[label])
-                self.assertTrue(spec["freeze"]["frozen_at"])  # 冻结字段存在（样例值）
+                self.assertTrue(spec["freeze"]["frozen_at"])  # Freeze metadata present
 
     def test_new_instruction_package_loads_and_runs(self):
-        """new_instruction类型可载入并参与完整流程；不声称历史原文来源。"""
+        """new_instruction packages load and run without claiming historical archive provenance."""
         task, spec = load_task_package(self.PKGS / "new_instruction_fixture.json", verify_archive_sources=False)
         session = make_session(case=None, budget=1) if False else WorkflowSession(
             task, task_label=spec["task_label"], strategy=Strategy.RELATION_CONSTRAINED,
             base_image=BASE, comparison_basis=BASE, budget_rounds=1, evidence_class="logical_test")
         r1 = session.compile_round(frozenset({("front_graphic", "composition")}))
         self.assertEqual(set(r1.compiled.active_targets), {("front_graphic", "composition")})
-        self.assertEqual(r1.active_relations, ("graph_avoids_brand",))  # 依赖触发正常
+        self.assertEqual(r1.active_relations, ("graph_avoids_brand",))  # Dependency activation works
         with tempfile.TemporaryDirectory() as tmp:
             c = session.register_candidate(1, str(one_candidate_file(Path(tmp))))
             session.record_inspection(1, c.candidate_id, {}, inspector="human:T01")
             decision = session.evaluate(1, c.candidate_id, scope="full")
-            self.assertEqual(decision.outcome, "pending")  # 缺观察保持UNKNOWN
+            self.assertEqual(decision.outcome, "pending")  # Missing observations remain UNKNOWN
 
     def test_missing_freeze_info_rejected(self):
-        """判据冻结强制：无冻结信息的任务包拒绝载入。"""
+        """Reject task packages lacking pre-generation freeze metadata."""
         import json as _json
         spec = _json.loads((self.PKGS / "new_instruction_fixture.json").read_text(encoding="utf-8-sig"))
         spec.pop("freeze")
@@ -394,15 +394,15 @@ class TaskPackageTests(unittest.TestCase):
 
 class SummarizeTests(unittest.TestCase):
     def test_unsuccessful_tasks_stay_in_denominator_and_unknown_not_pass(self):
-        """分母保留：未成功任务不消失；UNKNOWN不计PASS；代价分列。"""
+        """Unsuccessful tasks stay in the denominator; UNKNOWN never counts as PASS."""
         s1 = make_session(budget=1)
         s1.compile_round(frozenset({("mountain", "layout")}))
         with tempfile.TemporaryDirectory() as tmp:
             c = s1.register_candidate(1, str(one_candidate_file(Path(tmp))))
-            s1.register_service_failure(1, "empty_return", "测试失败登记")
+            s1.register_service_failure(1, "empty_return", "test failure entry")
             obs = dict(ALL_PASS_QINGLAN)
-            obs["geometry"] = Status.FAIL  # 固定条件失败→任务不成功
-            obs.pop("mountain_style")      # 一条未录入→保持UNKNOWN，不得计PASS
+            obs["geometry"] = Status.FAIL  # Fixed condition failed -> task unsuccessful
+            obs.pop("mountain_style")      # Omitted observation -> stays UNKNOWN, never PASS
             s1.record_inspection(1, c.candidate_id, obs, inspector="human:T01")
             s1.evaluate(1, c.candidate_id, scope="full")
             s1.record_selection(1, None, selector="designer:D1")
@@ -418,10 +418,10 @@ class SummarizeTests(unittest.TestCase):
             fixed_cat = row["categories"]["fixed"]
             self.assertEqual(fixed_cat["fail"], 1)
             pres_cat = row["categories"]["preservation"]
-            self.assertEqual(pres_cat.get("unknown", 0), 1)  # 缺观察=UNKNOWN，不计PASS
+            self.assertEqual(pres_cat.get("unknown", 0), 1)  # Missing observation = UNKNOWN
             self.assertEqual(row["unknown_total"], 1)
             self.assertEqual(row["stop_reason"], "no_qualified_candidate")
-            self.assertEqual(row["final_full_outcome"], "not_selected")  # 有终点判断但未被选中
+            self.assertEqual(row["final_full_outcome"], "not_selected")  # Evaluated endpoint was not selected
 
     def test_successful_task_counts(self):
         s = make_session(budget=1)
@@ -436,14 +436,14 @@ class SummarizeTests(unittest.TestCase):
             summary = summarize_records([path])
             self.assertEqual(summary["n_success"], 1)
             self.assertEqual(summary["rows"][0]["final_full_outcome"], "accept")
-            self.assertEqual(summary["rows"][0]["categories"]["target"]["pass"], 2)  # 青岚两个目标条款均PASS
+            self.assertEqual(summary["rows"][0]["categories"]["target"]["pass"], 2)  # Both Qinglan targets passed
 
 
 class ReworkRegressionTests(unittest.TestCase):
-    """2026-10-11验收报告A–H的逐项回归（正式接口验证，不改测试真值）。"""
+    """Regression tests for workflow acceptance invariants A–H."""
 
     def test_B_rejected_candidate_cannot_advance_without_correction_path(self):
-        """B：明确reject的候选默认推进必须拒绝；纠偏路径显式、不得确认、单独标记。"""
+        """B: Rejected candidates cannot adopt; correction path is explicit and disallows confirmation."""
         session = make_session(budget=2)
         session.compile_round(frozenset({("mountain", "layout")}))
         with tempfile.TemporaryDirectory() as tmp:
@@ -458,15 +458,15 @@ class ReworkRegressionTests(unittest.TestCase):
                 session.advance(1)
             with self.assertRaisesRegex(WorkflowError, "cannot confirm"):
                 session.advance(1, continue_with_correction=True, confirmed=frozenset({"target_mountain_layout"}))
-            session.advance(1, continue_with_correction=True, operator="designer:D1", note="保留作为纠偏参考")
+            session.advance(1, continue_with_correction=True, operator="designer:D1", note="retained as correction reference")
             record = session.rounds[0]
             self.assertEqual(record.advance_path, "continue_with_correction")
             self.assertEqual(record.status, "advanced_with_correction")
-            self.assertEqual(record.confirmed, ())  # 纠偏路径无确认
-            self.assertEqual([x.id for x in session.task.keep], ["mountain_style"])  # K不变
+            self.assertEqual(record.confirmed, ())  # No confirmation on correction path
+            self.assertEqual([x.id for x in session.task.keep], ["mountain_style"])  # K unchanged
 
     def test_C_released_clause_leaves_catalog_and_inspection_rejected(self):
-        """C：合法解除退出有效评价目录；解除后再录入该条款被拒；固定条件不可解除。"""
+        """C: Released clauses exit the effective catalog; later inspections for them are rejected."""
         session = make_session(budget=3)
         session.compile_round(frozenset({("mountain", "layout")}))
         with tempfile.TemporaryDirectory() as tmp:
@@ -483,11 +483,11 @@ class ReworkRegressionTests(unittest.TestCase):
             obs = {cid: "pass" for cid in session._effective_catalog(r2)}
             session.record_inspection(2, c2.candidate_id, obs, inspector="human:T01")
             full = session.evaluate(2, c2.candidate_id, scope="full")
-            self.assertEqual(full.outcome, "accept")  # 合法解除不再否决任务级判定
+            self.assertEqual(full.outcome, "accept")  # Released clause no longer blocks task-level pass
             self.assertNotIn("mountain_style", full.checked)
 
     def test_C_confirmed_clause_returns_to_catalog(self):
-        """C：确认使条款重新适用（从解除集合恢复）。"""
+        """C: Confirming a clause restores its applicability in the effective catalog."""
         session = make_session(budget=3)
         session.compile_round(frozenset({("mountain", "layout")}))
         with tempfile.TemporaryDirectory() as tmp:
@@ -501,28 +501,27 @@ class ReworkRegressionTests(unittest.TestCase):
             self.assertIn("target_mountain_layout", session._effective_catalog(r2))
 
     def test_D_same_id_criterion_change_requires_explicit_protocol(self):
-        """D：同ID判据变更默认拒绝；显式版本协议后full口径采用新判据并留痕。"""
+        """D: Criterion changes for an existing ID require criterion_version_change=True and are logged."""
         from dataclasses import replace
         from constraint_revision import Criterion, Source
         session = make_session(budget=2)
         old = session.task.targets[("mountain", "layout")]
-        text = "逻辑回归的新峰位要求，非历史原文。"
+        text = "Logical regression peak layout requirement."
         updated = replace(old, text=text, source=Source("logical-test:new-instruction", text),
-                          criterion=Criterion("逻辑回归的新比较基准", ("新峰位检查",)))
+                          criterion=Criterion("Logical regression comparison basis", ("new_peak_check",)))
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaisesRegex(WorkflowError, "criterion_version_change"):
                 session.compile_round(frozenset({("mountain", "layout")}), {("mountain", "layout"): updated})
             r1 = session.compile_round(frozenset({("mountain", "layout")}), {("mountain", "layout"): updated},
                                        criterion_version_change=True)
-            self.assertEqual(list(session.evaluation_catalog[old.id].criterion.requirements), ["新峰位检查"])
+            self.assertEqual(list(session.evaluation_catalog[old.id].criterion.requirements), ["new_peak_check"])
             c = session.register_candidate(1, str(one_candidate_file(Path(tmp))))
             obs = {cid: "pass" for cid in session._effective_catalog(r1)}
             session.record_inspection(1, c.candidate_id, obs, inspector="human:T01")
             full = session.evaluate(1, c.candidate_id, scope="full")
-            self.assertEqual(full.outcome, "accept")  # full口径与编译采用同一（新）语义
-            # full口径的签名/判据使用新criterion（同ID语义一致）
+            self.assertEqual(full.outcome, "accept")  # Full scope uses the same updated criterion
             effective = session._effective_catalog(r1)
-            self.assertEqual(list(effective["target_mountain_layout"].criterion.requirements), ["新峰位检查"])
+            self.assertEqual(list(effective["target_mountain_layout"].criterion.requirements), ["new_peak_check"])
             self.assertTrue(session._catalog_version_events)
 
     def test_D_wording_refinement_with_same_criterion_allowed_and_recorded(self):
@@ -530,21 +529,21 @@ class ReworkRegressionTests(unittest.TestCase):
         from constraint_revision import Source
         session = make_session(budget=2)
         old = session.task.targets[("mountain", "layout")]
-        text = old.text + "（措辞细化，判据不变）"
+        text = old.text + " (wording refinement, unchanged criterion)"
         updated = replace(old, text=text, source=Source("logical-test:new-description", text))
         session.compile_round(frozenset({("mountain", "layout")}), {("mountain", "layout"): updated})
         self.assertTrue(session._wording_refinements)
         self.assertFalse(session._catalog_version_events)
 
     def test_E_all_strategies_retain_updated_descriptions(self):
-        """E：三种策略都保留前轮更新的目标描述（差异在组织方式，不在信息量）。"""
+        """E: All three strategies retain updated target descriptions across rounds."""
         from dataclasses import replace
         from constraint_revision import Source
         for strategy in Strategy:
             with self.subTest(strategy=strategy):
                 session = make_session(strategy=strategy, budget=2)
                 old = session.task.targets[("mountain", "layout")]
-                text = old.text + "【逻辑回归：本轮已更新描述】"
+                text = old.text + " [logical_regression:updated_description]"
                 updated = replace(old, text=text, source=Source("logical-test:new-description", text))
                 session.compile_round(frozenset({("mountain", "layout")}), {("mountain", "layout"): updated})
                 with tempfile.TemporaryDirectory() as tmp:
@@ -557,7 +556,7 @@ class ReworkRegressionTests(unittest.TestCase):
                     self.assertEqual(r2.compiled.targets[("mountain", "layout")].text, text)
 
     def test_F_export_contains_round_state_trajectory_and_full_signature(self):
-        """F：导出含逐轮confirmed/released/操作人/K前后/有效目录快照与完整判断签名。"""
+        """F: Exported record includes per-round confirmed/released sets, operator, K transition, catalog snapshot, and signatures."""
         session = make_session(budget=2)
         session.compile_round(frozenset({("mountain", "layout")}))
         with tempfile.TemporaryDirectory() as tmp:
@@ -567,7 +566,7 @@ class ReworkRegressionTests(unittest.TestCase):
             session.record_selection(1, c.candidate_id, selector="designer:D1")
             session.advance(1, confirmed=frozenset({"target_mountain_layout"}),
                             released=frozenset({"mountain_style"}), release_confirmed=True,
-                            operator="designer:D1", note="逻辑回归")
+                            operator="designer:D1", note="logical regression")
             path = session.export_record(Path(tmp) / "record.json")
             data = json.loads(path.read_text(encoding="utf-8"))
             rnd = data["rounds"][0]
@@ -579,7 +578,7 @@ class ReworkRegressionTests(unittest.TestCase):
             self.assertEqual(rnd["keep_before"], ["mountain_style"])
             self.assertEqual(rnd["keep_after"], ["target_mountain_layout"])
             self.assertTrue(rnd["effective_catalog_ids"])
-            # 推进时解除供后轮生效；该轮检查快照仍保留原保持条件。
+            # Releases apply to subsequent rounds while preserving the current round's snapshot.
             self.assertIn("mountain_style", rnd["effective_catalog_ids"])
             self.assertIn("mountain_style", rnd["catalog_snapshot"])
             self.assertEqual(rnd["catalog_version"], session.rounds[0].catalog_version)
@@ -589,7 +588,7 @@ class ReworkRegressionTests(unittest.TestCase):
             self.assertIn("target_mountain_layout", [item[0] for item in sig])  # [id, text, basis, [requirements]]
 
     def test_G_failure_feedback_routes_into_next_compilation(self):
-        """G：失败判定经核心feedback通道进入纠偏重点；失效条款显式留痕。"""
+        """G: Failed clauses enter the corrective-focus prompt section; stale clauses are logged."""
         session = make_session(budget=3)
         r1 = session.compile_round(frozenset({("mist_band", "path")}))
         with tempfile.TemporaryDirectory() as tmp:
@@ -604,12 +603,12 @@ class ReworkRegressionTests(unittest.TestCase):
             self.assertIn("本次纠偏重点：至背面内自然变细收束。", r2.compiled.prompt)
             self.assertEqual(r2.feedback_source["candidate_id"], c.candidate_id)
             self.assertEqual(r2.feedback_source["failed_clause_ids"], ["back_endpoint"])
-            self.assertEqual(r2.feedback_source["dropped_stale_clause_ids"], [])  # 条款仍适用
+            self.assertEqual(r2.feedback_source["dropped_stale_clause_ids"], [])  # Clause remains applicable
 
     def test_G_stale_feedback_clause_is_recorded_as_dropped(self):
-        """G：本轮不适用（未激活）的反馈条款显式记为dropped，不悄悄混入纠偏重点。"""
+        """G: Inactive feedback clauses are recorded as dropped rather than injected into the prompt."""
         session = make_session(budget=3)
-        r1 = session.compile_round(frozenset({("mountain", "layout")}))  # 激活avoid_brand
+        r1 = session.compile_round(frozenset({("mountain", "layout")}))  # Activates avoid_brand
         with tempfile.TemporaryDirectory() as tmp:
             c = session.register_candidate(1, str(one_candidate_file(Path(tmp))))
             obs = {cid: "pass" for cid in session.evaluation_catalog}
@@ -619,19 +618,19 @@ class ReworkRegressionTests(unittest.TestCase):
             decision = session.evaluate(1, c.candidate_id)
             session.record_selection(1, c.candidate_id, selector="designer:D1")
             session.advance(1, continue_with_correction=True, operator="designer:D1")
-            # 第二轮改写雾带路径：brand_clearance不再被激活（其依赖mountain.layout不在W内）
+            # Round 2 edits mist_band.path so brand_clearance is no longer active.
             r2 = session.compile_round(frozenset({("mist_band", "path")}),
                                        feedback=_as_core_decision_public(decision),
                                        feedback_source={"round": 1, "candidate_id": c.candidate_id})
-            self.assertNotIn("本次纠偏重点", r2.compiled.prompt)  # 唯一失败条款已失效，不混入
+            self.assertNotIn("本次纠偏重点", r2.compiled.prompt)  # Sole failed clause is stale and omitted
             self.assertEqual(sorted(r2.feedback_source["dropped_stale_clause_ids"]), ["brand_clearance"])
             self.assertEqual(r2.feedback_source["failed_clause_ids"], ["brand_clearance"])
 
     def test_H_summary_strict_mode_rejects_mixed_evidence_and_groups_by_strategy(self):
-        """H：混合证据身份在strict下拒绝；过滤汇总有标签；按任务×策略保留配对。"""
+        """H: Strict summary rejects mixed evidence classes and keeps task-by-strategy pairing."""
         s1 = make_session(budget=1)
         s1.compile_round(frozenset({("mountain", "layout")}))
-        s2 = WorkflowSession(cases()["青岚山形与雾带"], task_label="真实占位任务", strategy=Strategy.RELATION_CONSTRAINED,
+        s2 = WorkflowSession(cases()["qinglan"], task_label="real_run_placeholder", strategy=Strategy.RELATION_CONSTRAINED,
                              base_image=BASE, comparison_basis=BASE, budget_rounds=1, evidence_class="real_run")
         s2.compile_round(frozenset({("mountain", "layout")}))
         with tempfile.TemporaryDirectory() as tmp:
@@ -652,7 +651,7 @@ class ReworkRegressionTests(unittest.TestCase):
             real_only = summarize_records([p1, p2], evidence_scope="real_run")
             self.assertEqual(real_only["evidence_scope"], "real_run")
             self.assertEqual(real_only["n_records"], 1)
-            self.assertEqual(real_only["n_success"], 0)  # 未成功任务保留在分母
+            self.assertEqual(real_only["n_success"], 0)  # Unsuccessful task stays in denominator
             self.assertIn("pairing_note", real_only)
             self.assertIn("relation_constrained", real_only["strategy_summary"])
             self.assertEqual(real_only["unique_tasks"], 1)
@@ -662,7 +661,7 @@ class ReworkRegressionTests(unittest.TestCase):
 
 
 class StateConsistencyTests(unittest.TestCase):
-    """I–L及相邻路径：正式接口、显式逻辑输入；不依赖真实生成。"""
+    """Invariants I–L and adjacent state-consistency tests on explicit logical inputs."""
 
     def prepare(self, session, tmp, round_index=1, observations=None):
         c = session.register_candidate(round_index, str(one_candidate_file(tmp, f"c{round_index}.bin")))
@@ -693,7 +692,7 @@ class StateConsistencyTests(unittest.TestCase):
             row = self.summary(s, tmp)
             self.assertFalse(row["task_success"])
             self.assertEqual(row["final_full_outcome"], "stale_inspection")
-            self.assertTrue(row["ever_accepted_full"])  # 历史通过不能替代当前完整资格。
+            self.assertTrue(row["ever_accepted_full"])  # Prior pass never substitutes for current full eligibility.
             before = s.task
             with self.assertRaisesRegex(WorkflowError, "not eligible"):
                 s.advance(1)
@@ -783,8 +782,8 @@ class StateConsistencyTests(unittest.TestCase):
         from constraint_revision import Criterion, Source
         s = make_session()
         old = s.task.targets[("mountain", "layout")]
-        new = replace(old, text="逻辑版本二", source=Source("logical", "逻辑版本二"),
-                      criterion=Criterion("逻辑新基准", ("新要求",)))
+        new = replace(old, text="logical_version_2", source=Source("logical", "logical_version_2"),
+                      criterion=Criterion("logical_new_basis", ("new_requirement",)))
         r1 = s.compile_round({("mountain", "layout")})
         with tempfile.TemporaryDirectory() as directory:
             tmp = Path(directory)
@@ -798,7 +797,7 @@ class StateConsistencyTests(unittest.TestCase):
             self.assertEqual(r2.catalog_snapshot[old.id], new)
             self.assertNotEqual(r1.catalog_version, r2.catalog_version)
             obs = {cid: "pass" for cid in s._effective_catalog(r2)}
-            obs[old.id] = {"新要求": "fail"}
+            obs[old.id] = {"new_requirement": "fail"}
             c2 = self.prepare(s, tmp, 2, obs)
             self.assertEqual(s.evaluate(2, c2.candidate_id, scope="full").outcome, "reject")
             data = json.loads(s.export_record(tmp / "record.json").read_text(encoding="utf-8"))
@@ -812,9 +811,9 @@ class StateConsistencyTests(unittest.TestCase):
         s = make_session()
         key = ("mist_band", "path")
         old = s.task.targets[key]
-        changed = replace(old, text="逻辑改写", source=Source("logical", "逻辑改写"),
-                          criterion=Criterion("逻辑新基准", ("新要求",)))
-        s._released_clause_ids.add(old.id)  # 专门核验失败不会恢复已解除条款。
+        changed = replace(old, text="logical_rewrite", source=Source("logical", "logical_rewrite"),
+                          criterion=Criterion("logical_new_basis", ("new_requirement",)))
+        s._released_clause_ids.add(old.id)  # Verify failed compilation does not restore released clauses.
         before = self.state(s)
         with self.assertRaisesRegex(ValueError, "outside writable"):
             s.compile_round({("mountain", "layout")}, {key: changed}, criterion_version_change=True)
@@ -833,8 +832,8 @@ class StateConsistencyTests(unittest.TestCase):
                 s = make_session()
                 key = ("mountain", "layout")
                 old = s.task.targets[key]
-                new = replace(old, text="逻辑改写", source=Source("logical", "逻辑改写"),
-                              criterion=Criterion("新基准", ("新要求",)) if change_criterion else old.criterion)
+                new = replace(old, text="logical_rewrite", source=Source("logical", "logical_rewrite"),
+                              criterion=Criterion("new_basis", ("new_requirement",)) if change_criterion else old.criterion)
                 before = self.state(s)
                 with patch.object(s, "_export_request", side_effect=OSError("logical export failure")):
                     with self.assertRaises(OSError):
@@ -904,7 +903,7 @@ class StateConsistencyTests(unittest.TestCase):
 
 
 def _as_core_decision_public(decision):
-    """测试辅助：把DecisionRecord转为核心Decision（与workflow内部同逻辑）。"""
+    """Test helper converting a DecisionRecord to a core Decision."""
     from constraint_revision import Decision as CoreDecision
     return CoreDecision(
         outcome=decision.outcome, failed=decision.failed, unknown=decision.unknown,

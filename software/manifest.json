@@ -31,7 +31,7 @@
     {
       "variant": "full",
       "copy": "code/full/src/revision_workflow.py",
-      "sha256": "E87465F8D12A45FFCE0E789DF67283B6966E2BD9ABECAAEF1DC39FE57213E700"
+      "sha256": "D8CAA4F9363AE4174A54C49BA993943C5CA540FC3AD5E8B1E8241575F0C33582"
     },
     {
       "variant": "full",
@@ -41,7 +41,7 @@
     {
       "variant": "all_relations",
       "copy": "code/all_relations/src/revision_workflow.py",
-      "sha256": "7DE3ACBEC4A736CF6C063559370CFB166C5905E7A9EDFFEEEE9C1B9E32B0C847"
+      "sha256": "A04407CBFE40B370BE4072CAC3A309893400DC6EEC9AE5E2853C345AFF184E16"
     },
     {
       "variant": "all_relations",
@@ -51,7 +51,7 @@
     {
       "variant": "no_scope_guard",
       "copy": "code/no_scope_guard/src/revision_workflow.py",
-      "sha256": "E87465F8D12A45FFCE0E789DF67283B6966E2BD9ABECAAEF1DC39FE57213E700"
+      "sha256": "D8CAA4F9363AE4174A54C49BA993943C5CA540FC3AD5E8B1E8241575F0C33582"
     },
     {
       "variant": "no_scope_guard",
@@ -61,7 +61,7 @@
     {
       "variant": "no_new_history",
       "copy": "code/no_new_history/src/revision_workflow.py",
-      "sha256": "E87465F8D12A45FFCE0E789DF67283B6966E2BD9ABECAAEF1DC39FE57213E700"
+      "sha256": "D8CAA4F9363AE4174A54C49BA993943C5CA540FC3AD5E8B1E8241575F0C33582"
     },
     {
       "variant": "no_new_history",

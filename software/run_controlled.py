@@ -69,7 +69,7 @@ def evaluate_modes(s,record,rng=None):
         out[mode]=s.evaluate(record.index,c.candidate_id,scope='full').outcome
     return out
 def probe_clause(old,tag):
-    phrase='【受控程序提案:'+tag+'】'+old.text
+    phrase='[controlled_proposal:'+tag+'] '+old.text
     return replace(old,text=phrase,source=core.Source('controlled_program_proposal',phrase))
 def qualify_select(s,r,mode='pass'):
     c=s.register_candidate(r.index,str(fixture),service_meta={'source':'controlled_nonimage_fixture'})
@@ -91,7 +91,7 @@ for item in manifest['task_inputs']:
         s=session(task,label);baseline=s.compile_round(writable);canon=semantic(baseline)
         outcomes=evaluate_modes(s,baseline)
         expected={'pass':'accept','fail':'reject','missing':'pending'}
-        if outcomes!=expected:raise RuntimeError(('共同资格判定错误',label,outcomes))
+        if outcomes!=expected:raise RuntimeError(('Shared qualification decision mismatch',label,outcomes))
         wanted={c.id for reln in task.relations if reln.dependencies & writable for c in reln.checks}
         all_relation_ids={c.id for reln in task.relations for c in reln.checks}
         actual={c.id for c in baseline.compiled.checks}&all_relation_ids
@@ -112,7 +112,7 @@ for item in manifest['task_inputs']:
                 'prompt_char_count_same':len(rp.compiled.prompt)==len(baseline.compiled.prompt)})
         if len(writable)!=1:continue
         active=next(iter(writable));inactive=next(k for k in keys if k not in writable)
-        edits={active:probe_clause(task.targets[active],'活动目标'),inactive:probe_clause(task.targets[inactive],'非授权目标')}
+        edits={active:probe_clause(task.targets[active],'active_target'),inactive:probe_clause(task.targets[inactive],'unauthorized_target')}
         good=session(task,label);r=good.compile_round(writable,{active:edits[active]})
         legal_active_changed=r.compiled.targets[active].text!=task.targets[active].text
         legal_inactive_preserved=r.compiled.targets[inactive]==task.targets[inactive]
@@ -138,7 +138,7 @@ for item in manifest['task_inputs']:
         description_kept=hs.task.targets[active]==task.targets[active]
         old_try=confirmed_prefix();before=snapshot(old_try)
         blocked=False;msg=''
-        try:old_try.compile_round(writable,{active:probe_clause(task.targets[active],'未解除旧目标改写')})
+        try:old_try.compile_round(writable,{active:probe_clause(task.targets[active],'unreleased_target_rewrite')})
         except ValueError as error:blocked=True;msg=str(error)
         follow=hs.compile_round(frozenset({inactive}))
         required_in_next_prompt=cid in {c.id for c in follow.compiled.checks}
@@ -146,7 +146,7 @@ for item in manifest['task_inputs']:
         release_ids=frozenset({cid}) if kept else frozenset()
         hs.advance(follow.index,released=release_ids,release_confirmed=bool(release_ids),
             operator='controlled_program_input',note='Controlled release for testing')
-        released=hs.compile_round(writable,{active:probe_clause(task.targets[active],'解除后合法改写')})
+        released=hs.compile_round(writable,{active:probe_clause(task.targets[active],'released_target_rewrite')})
         after_release_success=released.compiled.targets[active].text!=task.targets[active].text
         history_rows.append({'variant':variant,'input_state':label,'task':label[:3],
             'confirmed_target':cid,'next_target':task.targets[inactive].id,

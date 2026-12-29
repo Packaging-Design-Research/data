@@ -43,9 +43,15 @@ individual ratings and recorded boundary coordinates. Other later ratings
 are available as medians. The P87 reassessment is available as a total.
 The initial item-level decisions are preserved separately.
 
-The original prompts include Chinese because the exact strings determine
-the character counts. Read data/prompt_translations.csv for the English
-versions and data/criteria_en.csv for the English assessment criteria.
+All table headers, calibration and prospective task keys, codebooks,
+documentation, workflow code comments, and analysis scripts are in English.
+Verbatim original Chinese prompts, two original author comments, and frozen
+software-test input fixtures (data/submitted_prompts.csv, cases/case_index.csv,
+cases/author_feedback.csv, software/inputs/F01_A.json through F03_B.json, and
+the archived 03-D/04-D/04-E prompt fixtures) retain their original strings
+strictly because exact Unicode character counts depend on them. Read
+data/prompt_translations.csv, data/criteria_en.csv, data/clauses_en.csv, and
+the brief_en and comment_en columns in cases/ for full English equivalents.
 Open the CSV files as UTF-8 with a header row and comma delimiter. Use a CSV
 reader that supports embedded line breaks in quoted cells.
 
@@ -150,6 +156,9 @@ Citation and reuse
 Cite Chen X, Wang J, Duan A, Jiang L and Rui X. Relation-constrained
 prompt revision for local image editing in multi-panel packaging.
 PeerJ Computer Science manuscript 155969. Include the repository URL
-above and the release identifier when citing a particular version.
-No separate reuse license is included in these files. For questions
-about reuse or contributions, contact the corresponding author.
+above, the release identifier, and the Zenodo archive DOI
+(concept DOI https://doi.org/10.5281/zenodo.25747813, which resolves to
+the latest archived version).
+This release is shared under the Creative Commons Attribution 4.0
+International (CC BY 4.0) license; see LICENSE. For questions about reuse
+or contributions, contact the corresponding author.

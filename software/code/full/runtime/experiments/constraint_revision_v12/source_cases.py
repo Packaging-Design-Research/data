@@ -70,4 +70,4 @@ def qinglan() -> Task:
 
 
 def cases() -> dict[str, Task]:
-    return {"山茶纹样密度": camellia(), "青岚山形与雾带": qinglan()}
+    return {"camellia": camellia(), "qinglan": qinglan()}

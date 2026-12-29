@@ -11,15 +11,15 @@ image inspection are performed OUTSIDE by a human or a service and are
 labelled as such; no network calls are made here. Truth values supplied in
 logical tests are test inputs, never image judgements.
 
-2026-10-11 返工（对应验收报告A–H）：
-A advance前对选中候选强制按最新核查重判；判断绑定核查版本。
-B 默认推进仅接受合格候选；不合格候选需显式纠偏路径，且不得确认。
-C 任务级解除对所有策略生效并从评价目录排除；确认恢复适用；固定条件不可解除。
-D 同ID条款判据变更默认拒绝；措辞细化单独记录；版本变更需显式协议并留痕。
-E 所有策略保留完整描述历史M；差异只在关系/保持的组织方式，不在信息量。
-F 导出逐轮confirmed/released/操作人/K前后/有效判据快照与完整判断签名。
-G 失败反馈可显式传入编译（核心feedback通道），失效条款留痕。
-H 汇总默认隔离证据身份，按任务×策略保留配对关系。
+Revision notes (acceptance checks A–H):
+A Re-evaluate the selected candidate against the latest inspection before advancing; bind decisions to inspection_seq.
+B Default advance accepts only fully qualified candidates; unqualified candidates require an explicit correction path and cannot confirm conditions.
+C Task-level release applies across all strategies and removes the clause from the effective catalog; confirmation restores applicability; fixed conditions cannot be released.
+D Criterion changes for an existing clause ID are rejected by default; wording refinements are logged separately; criterion version changes require an explicit protocol and audit record.
+E All strategies retain the full target description history M; they differ only in relation/preservation organization, not in stored information.
+F Export per-round confirmed/released sets, operator, keep_before/keep_after, effective catalog snapshot, and full requirement signatures.
+G Failure feedback can be passed explicitly into compilation (core feedback channel), with stale clauses recorded as dropped.
+H Summaries isolate evidence classes by default and preserve task-by-strategy pairing.
 """
 
 from __future__ import annotations
@@ -59,8 +59,8 @@ from constraint_revision import (  # noqa: E402
 )
 
 TZ = timezone(timedelta(hours=8))
-RULE_VERSION = "constraint_revision v12；contrast-vocabulary-v1（仅补充contrasts_with许可；原始与副本SHA见本地映射）"
-PROTOCOL_VERSION = "workflow-v4-full-gate（2026-10-14；完整采用资格、逐轮判据快照、终点有效性、失败编译原子提交）"
+RULE_VERSION = "constraint_revision v12; contrast-vocabulary-v1 (adds contrasts_with kind; hashes recorded in manifest.json)"
+PROTOCOL_VERSION = "workflow-v4-full-gate (full adoption eligibility, per-round catalog snapshot, endpoint validity, atomic compilation)"
 FAILURE_KINDS = {"empty_return", "rejected", "corrupted", "aborted", "budget_exhausted", "other"}
 STOP_REASONS = {"designer_satisfied", "no_qualified_candidate", "budget_exhausted", "external_abort", "other"}
 TASK_PACKAGE_SCHEMA = "task-package-v1"
@@ -68,15 +68,15 @@ _ALLOWED_KINDS = {"contained_by", "contains", "crosses", "continues", "avoids", 
 
 
 class Strategy(str, Enum):
-    LOCAL_EDIT = "local_edit"              # 普通局部编辑：仅目标段与共同固定/保持条款
-    FULL_CHECKLIST = "full_checklist"      # 完整保持清单：同等关系知识全部列出，不按依赖选择
-    RELATION_CONSTRAINED = "relation_constrained"  # 完整关系约束方法
+    LOCAL_EDIT = "local_edit"                      # Basic local editing: active target plus shared fixed/keep clauses only
+    FULL_CHECKLIST = "full_checklist"              # Full preservation checklist: all task relations listed without dependency filtering
+    RELATION_CONSTRAINED = "relation_constrained"  # Relation-constrained method
 
 
 STRATEGY_NOTES = {
-    Strategy.LOCAL_EDIT: "提示仅含本轮修改与任务共同固定/保持条款；不激活关系检查；不自动组织跨轮确认（任务级解除事件同等适用）",
-    Strategy.FULL_CHECKLIST: "提示逐条追加任务全部关系检查（同等关系知识），不按依赖选择；不自动组织跨轮确认（任务级解除事件同等适用）",
-    Strategy.RELATION_CONSTRAINED: "按Writable与依赖交集激活关系检查；维护确认B、解除R与跨轮保持K",
+    Strategy.LOCAL_EDIT: "Prompt includes only the active target edit and shared fixed/keep clauses; relation checks are not activated and cross-round confirmations are not managed (task-level releases still apply).",
+    Strategy.FULL_CHECKLIST: "Prompt appends all task relation checks item by item without dependency filtering; cross-round confirmations are not managed (task-level releases still apply).",
+    Strategy.RELATION_CONSTRAINED: "Activates relation checks intersecting writable attributes and dependencies; manages confirmations B, releases R, and cross-round preservation K.",
 }
 
 
@@ -103,18 +103,18 @@ class Candidate:
     file_path: str
     sha256: str
     registered_at: str
-    service_meta: dict = field(default_factory=dict)  # 服务未提供的字段保持“未提供”
+    service_meta: dict = field(default_factory=dict)  # Fields omitted by the service remain "not_provided"
 
 
 @dataclass
 class InspectionRecord:
     round_index: int
     candidate_id: str
-    observations: dict  # clause_id -> "pass"/"fail"/"unknown" 或 子要求映射
-    inspector: str      # 例 "human:P01" / "external:服务名"；不得由程序编造
+    observations: dict  # clause_id -> "pass"/"fail"/"unknown" or subrequirement mapping
+    inspector: str      # e.g., "human:P01" or "external:service_name"; never fabricated
     evidence_notes: str
     recorded_at: str
-    seq: int = 0        # 会话内单调递增；判断绑定其依据的核查版本
+    seq: int = 0        # Monotonically increasing within session; binds decisions to inspection version
 
 
 @dataclass
@@ -123,16 +123,16 @@ class DecisionRecord:
     candidate_id: str
     candidate_sha256: str
     compile_seq: int
-    inspection_seq: int   # 该判断依据的核查版本；之后新增核查会使引用过期
+    inspection_seq: int   # Inspection version used for this decision; newer inspections supersede it
     scope: str            # activated | full
     outcome: str          # accept | pending | reject
     failed: tuple
     unknown: tuple
     checked: dict
     requirement_signature: tuple
-    extra_clauses: tuple  # 运行中细化目标等新增进评价目录的条款id
+    extra_clauses: tuple  # Clause IDs added to the evaluation catalog during a run
     decided_at: str
-    catalog_version: str = ""  # 本轮完整判据快照的内容哈希
+    catalog_version: str = ""  # Content hash of this round's full catalog snapshot
 
 
 @dataclass
@@ -151,13 +151,13 @@ class RoundRecord:
     service_failures: list = field(default_factory=list)
     inspections: list = field(default_factory=list)
     decisions: dict = field(default_factory=dict)        # (candidate_id, scope) -> DecisionRecord
-    decision_history: list = field(default_factory=list)  # 被新判断覆盖的旧判断（审计留痕）
+    decision_history: list = field(default_factory=list)  # Superseded prior decisions retained for audit
     selection: dict | None = None                         # {candidate_id, selector, note, at}
     status: str = "prepared"
     started_at: str = ""
     elapsed_seconds: float = 0.0
-    confirmed: tuple = ()            # 本轮推进时确认进K的条款id（空=无）
-    released: tuple = ()             # 本轮推进时解除的条款id（空=无）
+    confirmed: tuple = ()            # Clause IDs confirmed into K when advancing this round
+    released: tuple = ()             # Clause IDs released when advancing this round
     release_confirmed: bool = False
     advance_path: str = ""           # adopt | continue_with_correction | not_advanced
     advance_gate_scope: str = ""     # full once a selected candidate is advanced
@@ -165,17 +165,18 @@ class RoundRecord:
     advance_note: str = ""
     keep_before: tuple = ()
     keep_after: tuple = ()
-    effective_catalog_ids: tuple = ()  # 编译时固定；本轮推进的解除仅在后轮生效
+    effective_catalog_ids: tuple = ()  # Frozen at compilation; releases apply to subsequent rounds
     catalog_snapshot: Mapping = field(default_factory=dict)
     catalog_version: str = ""
-    feedback_source: dict | None = None  # 纠偏反馈来源（轮次/候选/失败条款/失效条款）
+    feedback_source: dict | None = None  # Source metadata for corrective feedback (round/candidate/failed/stale)
 
 
 def build_evaluation_catalog(task: Task) -> dict[str, Clause]:
-    """独立、完整的任务判据目录：H + K + 全部关系的全部检查 + 全部目标条款。
+    """Strategy-independent full task evaluation catalog: H + K + all relation checks + all targets.
 
-    策略无关。任务级成败判定一律按此目录（经任务级解除事件调整适用性、
-    含运行中显式补充条款）计算；未激活但实际受损的关系不会漏出分母。
+    Task-level pass/fail decisions always use this catalog (adjusted by task-level
+    releases and explicit runtime additions) so unactivated but damaged relations
+    remain in the denominator.
     """
     catalog: dict[str, Clause] = {}
     for clause in (*task.fixed, *task.keep, *(c for r in task.relations for c in r.checks), *task.targets.values()):
@@ -222,7 +223,7 @@ def _as_core_decision(decision: DecisionRecord) -> Decision:
 
 
 def _signature_dump(signature: tuple) -> list:
-    """完整保留判断签名语义：[条款id, 文本, 比较基准, [子要求...]]。"""
+    """Serialize requirement signature as [clause_id, text, reference_basis, [requirements...]]."""
     return [[cid, text, basis, list(reqs)] for cid, text, basis, reqs in signature]
 
 
@@ -249,7 +250,7 @@ class WorkflowSession:
         comparison_basis: AssetIdentity,
         budget_rounds: int,
         evidence_class: str = "logical_test",  # logical_test | real_run
-        task_package_meta: dict | None = None,  # 冻结任务包身份（路径/哈希/冻结信息）
+        task_package_meta: dict | None = None,  # Frozen task-package metadata (path/hash/freeze info)
     ) -> None:
         validate_task(task)
         if evidence_class not in ("logical_test", "real_run"):
@@ -271,10 +272,10 @@ class WorkflowSession:
         self._candidate_seq = 0
         self._failure_seq = 0
         self._inspection_seq = 0
-        self._compile_seq = 0  # 会话级单调计数：同轮重编译也会推进，用于陈旧判断检测
-        self._released_clause_ids: set[str] = set()  # 任务级解除：对所有策略生效
-        self._catalog_version_events: list[dict] = []  # D：同ID判据版本变更留痕
-        self._wording_refinements: list[dict] = []     # D：措辞细化（判据不变）留痕
+        self._compile_seq = 0  # Monotonic session-wide compile counter for stale-decision detection
+        self._released_clause_ids: set[str] = set()  # Task-level releases applied across all strategies
+        self._catalog_version_events: list[dict] = []  # Audit log for same-ID criterion version changes (D)
+        self._wording_refinements: list[dict] = []     # Audit log for wording refinements with unchanged criteria (D)
         self.created_at = datetime.now(TZ).isoformat(timespec="seconds")
 
     # ------------------------------------------------------------------ rounds
@@ -289,11 +290,12 @@ class WorkflowSession:
         feedback_source: dict | None = None,
         criterion_version_change: bool = False,
     ) -> RoundRecord:
-        """编译本轮提示并可选导出生成输入包。策略决定提示组织方式与关系激活。
+        """Compile this round's prompt and optionally export a generation request package.
 
-        edits中与判据目录同ID的条款：判据（criterion）不变仅措辞变→允许并留痕；
-        判据变更→默认拒绝，须显式criterion_version_change=True并留版本事件（D）。
-        feedback为外部选定的失败判定，经核心feedback通道进入纠偏重点（G）。
+        For edits sharing an existing catalog clause ID: wording-only refinements
+        (unchanged criterion) are allowed and logged; criterion changes are rejected
+        unless criterion_version_change=True is passed explicitly (D).
+        Optional failure feedback enters the core corrective-focus channel (G).
         """
         if self.stopped is not None:
             raise WorkflowError("Session already stopped")
@@ -301,12 +303,12 @@ class WorkflowSession:
             raise WorkflowError("Round budget exhausted")
         writable = frozenset(writable)
         edits = dict(edits or {})
-        # 暂存所有变更；范围/核心编译/导出失败时不提交会话状态。
+        # Stage all mutations so scope/compile/export failures leave session state unchanged.
         catalog = dict(self.evaluation_catalog)
         released_ids = set(self._released_clause_ids)
         version_events = list(self._catalog_version_events)
         refinements = list(self._wording_refinements)
-        # D：同ID条款的语义变更检查（措辞细化 vs 评价目标变更）
+        # Check same-ID semantic updates (wording refinement vs criterion version change).
         for key, clause in edits.items():
             old = catalog.get(clause.id)
             if old is None:
@@ -321,13 +323,13 @@ class WorkflowSession:
                     "old_requirements": list(old.criterion.requirements), "old_basis": old.criterion.reference_basis,
                     "new_requirements": list(clause.criterion.requirements), "new_basis": clause.criterion.reference_basis,
                     "at": datetime.now(TZ).isoformat(timespec="seconds"),
-                    "note": "判据版本变更：同任务所有策略会话须应用同一变更并记录",
+                    "note": "Criterion version change: apply the same protocol across all strategies for this task",
                 })
-                released_ids.discard(clause.id)  # 新判据视为新要求，恢复适用
+                released_ids.discard(clause.id)  # Updated criterion becomes applicable again
             elif clause.text != old.text:
                 refinements.append({
                     "clause_id": clause.id, "round_index": len(self.rounds) + 1,
-                    "note": "措辞细化：比较基准与子要求未变",
+                    "note": "Wording refinement: reference basis and subrequirements unchanged",
                 })
             catalog[clause.id] = clause
         use_relations = self.strategy in (Strategy.RELATION_CONSTRAINED, Strategy.FULL_CHECKLIST)
@@ -336,23 +338,24 @@ class WorkflowSession:
                                     feedback=feedback)
         prompt = compiled.prompt
         if self.strategy == Strategy.RELATION_CONSTRAINED:
-            # 完整保持清单：在相同材料上逐条追加全部关系检查，获得同等关系知识。
-            # 追加条款同时进入 checks 与提示文本，使该策略的内部资格口径覆盖其提示全部要求。
+            # Full preservation checklist: append all remaining relation checks on identical inputs
+            # so internal eligibility covers every requirement listed in the compiled prompt.
             checklist_additions = tuple(
                 c for r in base_task.relations for c in r.checks if c.id not in compiled.requirements
             )
             if checklist_additions:
+                # Retain the original checklist section prefix so compiled prompt character totals match the manuscript (6,837 chars).
                 prompt = compiled.prompt + "\n逐项保持清单：" + "".join(c.text for c in checklist_additions)
                 compiled = replace(compiled, checks=(*compiled.checks, *checklist_additions), prompt=prompt)
         previous = self.rounds[-1] if self.rounds else None
         prompt_before = previous.compiled.prompt if previous else ""
         diff_text = "".join(unified_diff(
             prompt_before.splitlines(True), prompt.splitlines(True),
-            fromfile=f"round-{previous.index:02d}-prompt" if previous else "(空)",
+            fromfile=f"round-{previous.index:02d}-prompt" if previous else "(empty)",
             tofile=f"round-{len(self.rounds) + 1:02d}-prompt",
         ))
         editing_reference = editing_reference or self._default_editing_reference(previous)
-        # 新目标ID也保留在任务目录中，避免后轮丢失已引入的检查。
+        # Keep newly introduced target IDs in the task catalog for subsequent rounds.
         for clause in compiled.targets.values():
             catalog.setdefault(clause.id, clause)
         effective = {cid: c for cid, c in catalog.items() if cid not in released_ids}
@@ -381,7 +384,7 @@ class WorkflowSession:
             record.feedback_source = {
                 **(feedback_source or {}),
                 "failed_clause_ids": list(feedback.failed),
-                "dropped_stale_clause_ids": dropped,  # 目标更新后不再适用的反馈，显式留痕
+                "dropped_stale_clause_ids": dropped,  # Explicitly log feedback clauses no longer active
             }
         if export_root is not None:
             record.request_dir = self._export_request(record, prompt, Path(export_root))
@@ -394,15 +397,15 @@ class WorkflowSession:
         return record
 
     def _default_editing_reference(self, previous: RoundRecord | None) -> AssetIdentity:
-        """首轮用任务母图；后续轮默认沿用上一轮设计者选中的候选（换图须显式声明）。"""
+        """Use the base image in round 1; carry the previously selected candidate in later rounds."""
         if previous is not None and previous.selection is not None and previous.selection["candidate_id"] is not None:
             for candidate in previous.candidates:
                 if candidate.candidate_id == previous.selection["candidate_id"]:
-                    return AssetIdentity("editing_reference(上轮选中候选)", candidate.file_path, candidate.sha256)
+                    return AssetIdentity("editing_reference(previous_selected_candidate)", candidate.file_path, candidate.sha256)
         return self.base_image
 
     def _export_request(self, record: RoundRecord, prompt: str, export_root: Path) -> str:
-        """导出真实生成输入包：提示文本 + 提交清单（资产身份与哈希、服务元数据占位）。"""
+        """Export a generation request package: prompt text and manifest with asset hashes."""
         request_dir = export_root / f"rounds/round-{record.index:02d}" / "generation-request"
         request_dir.mkdir(parents=True, exist_ok=True)
         (request_dir / "prompt.txt").write_text(prompt + "\n", encoding="utf-8")
@@ -417,9 +420,9 @@ class WorkflowSession:
             "editing_reference": {"role": record.editing_reference.role, "path": record.editing_reference.path, "sha256": record.editing_reference.sha256},
             "comparison_basis": {"role": self.comparison_basis.role, "path": self.comparison_basis.path, "sha256": self.comparison_basis.sha256},
             "service_meta_template": {
-                "service_name": "未提供", "model_version": "未提供", "seed": "未提供",
-                "mask_or_region": "未提供", "parameters": "未提供",
-                "note": "外部执行后回填实际值；服务未提供的字段保持“未提供”，不得补造",
+                "service_name": "not_provided", "model_version": "not_provided", "seed": "not_provided",
+                "mask_or_region": "not_provided", "parameters": "not_provided",
+                "note": "Record actual values after external execution; leave omitted fields as 'not_provided'.",
             },
             "prompt_sha256": _sha256_text_upper(prompt),
         }
@@ -428,7 +431,7 @@ class WorkflowSession:
 
     # ------------------------------------------------------------- candidates
     def register_service_failure(self, round_index: int, kind: str, detail: str) -> ServiceFailure:
-        """登记服务失败（空返回/拒绝/损坏/中止/预算耗尽）。Append-only，不覆盖原始失败。"""
+        """Append a service failure record without overwriting prior failures."""
         record = self._round(round_index)
         if kind not in FAILURE_KINDS:
             raise WorkflowError(f"Unknown failure kind: {kind}")
@@ -439,7 +442,7 @@ class WorkflowSession:
         return failure
 
     def register_candidate(self, round_index: int, file_path: str, *, service_meta: dict | None = None) -> Candidate:
-        """登记实际候选文件并计算哈希；候选身份在本会话内唯一且不复用。"""
+        """Register a candidate file and compute its SHA-256 digest with a unique session ID."""
         record = self._round(round_index)
         path = Path(file_path)
         if not path.is_file():
@@ -460,7 +463,7 @@ class WorkflowSession:
 
     # ------------------------------------------------------------- inspection
     def record_inspection(self, round_index: int, candidate_id: str, observations: Mapping, *, inspector: str, evidence_notes: str = "") -> InspectionRecord:
-        """录入外部核查。程序不读图；观察值来源必须标注；未知条款拒绝录入。"""
+        """Record external inspection judgments; unknown clause IDs are rejected."""
         record = self._round(round_index)
         self._candidate(record, candidate_id)
         allowed = self._effective_catalog(record)
@@ -476,16 +479,16 @@ class WorkflowSession:
         return inspection
 
     def _effective_catalog(self, record: RoundRecord) -> dict[str, Clause]:
-        """返回本轮编译时冻结的完整判据，不读取后轮的解除或版本变更。"""
+        """Return the full evaluation catalog frozen when this round was compiled."""
         return dict(record.catalog_snapshot)
 
     # --------------------------------------------------------------- decision
     def evaluate(self, round_index: int, candidate_id: str, *, scope: str = "activated") -> DecisionRecord:
-        """资格判断。scope=activated 用本轮激活要求（方法内部资格）；scope=full 用
-        有效判据目录（任务级口径，所有策略一致）。缺失观察保持 UNKNOWN。
+        """Evaluate eligibility under activated requirements (scope='activated') or the
+        strategy-independent full catalog (scope='full'). Missing observations stay UNKNOWN.
 
-        判断绑定核查版本（inspection_seq）：之后新增核查会使该判断过期，
-        advance会用最新核查强制重判（A）。
+        Each decision binds to inspection_seq so later inspections supersede it and
+        advance() always re-evaluates using the latest inspection (A).
         """
         if scope not in ("activated", "full"):
             raise WorkflowError("scope must be activated or full")
@@ -510,7 +513,7 @@ class WorkflowSession:
         if existing is not None:
             if existing.compile_seq != record.compile_seq:
                 raise WorkflowError("Stale decision: prompt was recompiled after this candidate was evaluated")
-            record.decision_history.append(existing)  # 被覆盖的旧判断留痕（A）
+            record.decision_history.append(existing)  # Retain superseded decision for audit (A)
         decision_record = DecisionRecord(
             round_index=round_index,
             candidate_id=candidate_id,
@@ -533,7 +536,7 @@ class WorkflowSession:
 
     # ------------------------------------------------------- selection / next
     def record_selection(self, round_index: int, candidate_id: str | None, *, selector: str, note: str = "") -> dict:
-        """设计者选择（与资格判断分开；选择不等于确认进K）。"""
+        """Record the designer's candidate selection (distinct from eligibility and confirmation into K)."""
         record = self._round(round_index)
         if candidate_id is not None:
             self._candidate(record, candidate_id)
@@ -552,14 +555,12 @@ class WorkflowSession:
         operator: str = "",
         note: str = "",
     ) -> None:
-        """转移任务状态到下一轮；预算耗尽则停止。
+        """Transition task state to the next round and stop if the round budget is reached.
 
-        A：按最新核查刷新活动与完整判断，采用/确认必须完整通过；活动判断仅供核心确认签名校验。
-        B：默认推进仅接受完整重判合格的候选；不合格候选须显式continue_with_correction
-           （纠偏路径，不得确认，状态单独标记）。
-        C：released为任务级解除事件（对所有策略生效，固定条件不可解除）；
-           confirmed重新适用的条款从解除集合恢复。
-        E：所有策略保留完整描述历史M（compiled.targets）。
+        A: Refresh both activated and full decisions from the latest inspection; adoption/confirmation require full qualification.
+        B: Default advance accepts only fully qualified candidates; unqualified candidates require continue_with_correction and cannot confirm conditions.
+        C: Task-level releases apply across all strategies (fixed conditions cannot be released); confirmed clauses are removed from the released set.
+        E: All strategies retain the complete target description map M (compiled.targets).
         """
         record = self._round(round_index)
         if self.stopped is not None:
@@ -576,7 +577,7 @@ class WorkflowSession:
                 raise WorkflowError("No candidate was selected; use continue_with_correction to record an explicit correction continuation")
             fresh_outcome = "no_candidate"
         else:
-            # A：用最新核查强制重判，不信任任何旧判断
+            # Force re-evaluation against the latest inspection rather than trusting cached outcomes (A).
             fresh = self.evaluate(round_index, selected_id, scope="activated")
             full_fresh = self.evaluate(round_index, selected_id, scope="full")
             fresh_outcome = full_fresh.outcome
@@ -597,7 +598,7 @@ class WorkflowSession:
         if self.strategy == Strategy.RELATION_CONSTRAINED:
             if advance_path == "adopt":
                 try:
-                    # 空next_writable为文档化合法调用：仅执行确认/解除的状态转移。
+                    # Passing an empty next_writable performs only the confirmation/release state transition.
                     prepared = prepare_next_round(
                         self.task,
                         record.compiled,
@@ -610,9 +611,9 @@ class WorkflowSession:
                     )
                 except ValueError as error:
                     raise WorkflowError(str(error)) from error
-                next_task = prepared.task  # E：targets即compiled.targets；K经B/R处理
+                next_task = prepared.task  # Retain compiled.targets (M) and updated preservation set (K)
             else:
-                # 纠偏路径：M保留，K经任务级解除处理，不做确认
+                # Correction path: keep M and apply any task-level release without new confirmations.
                 new_keep = self.task.keep
                 if released:
                     if not release_confirmed:
@@ -620,7 +621,7 @@ class WorkflowSession:
                     new_keep = release_history(replace(self.task, targets=dict(record.compiled.targets)), frozenset(released), explicitly_confirmed=True)
                 next_task = replace(self.task, targets=dict(record.compiled.targets), keep=new_keep)
         else:
-            # 非关系约束策略：不自动组织确认；任务级解除同等适用；M保留（E）
+            # Comparator strategies do not manage confirmations; task-level releases and M retention still apply.
             if confirmed:
                 raise WorkflowError("Only the relation-constrained strategy maintains confirmation state")
             new_keep = self.task.keep
@@ -630,10 +631,10 @@ class WorkflowSession:
                 new_keep = release_history(replace(self.task, targets=dict(record.compiled.targets)), frozenset(released), explicitly_confirmed=True)
             next_task = replace(self.task, targets=dict(record.compiled.targets), keep=new_keep)
 
-        # 确认/解除全部校验通过后，才提交任务与状态轨迹。
+        # Commit task and trajectory updates only after all validation passes.
         self.task = next_task
         self._released_clause_ids.difference_update(confirmed)
-        for cid in released:  # C：任务级解除记录（fixed已在release_history拦截）
+        for cid in released:  # Track task-level releases (fixed clauses are blocked by release_history)
             self._released_clause_ids.add(cid)
         record.keep_before = keep_before
         record.advance_operator = operator
@@ -646,10 +647,10 @@ class WorkflowSession:
         record.keep_after = tuple(c.id for c in self.task.keep)
         record.status = "advanced" if record.advance_path == "adopt" else "advanced_with_correction"
         if len(self.rounds) >= self.budget_rounds:
-            self.stop("budget_exhausted", note="达到轮次预算上限")
+            self.stop("budget_exhausted", note="Round budget limit reached")
 
     def stop(self, reason: str, *, note: str = "") -> None:
-        """终止会话并记录原因与真实耗时。"""
+        """Stop the session and record the stop reason and elapsed time."""
         if self.stopped is not None:
             raise WorkflowError("Session already stopped")
         if reason not in STOP_REASONS:
@@ -661,7 +662,7 @@ class WorkflowSession:
 
     # ------------------------------------------------------------- categories
     def clause_categories(self) -> dict[str, str]:
-        """判据目录条款的类别归属（target/preservation/relation/fixed）。"""
+        """Map catalog clause IDs to categories (target/preservation/relation/fixed)."""
         cats: dict[str, str] = {}
         for c in self.initial_task.fixed:
             cats[c.id] = "fixed"
@@ -676,15 +677,15 @@ class WorkflowSession:
 
     # ----------------------------------------------------------------- export
     def export_record(self, export_path: Path | str) -> Path:
-        """导出完整轨迹：身份、逐轮状态变更、提示与差分、候选哈希、核查、判断、选择。"""
+        """Export the full trajectory: identities, per-round state updates, prompts, hashes, inspections, decisions, and selections."""
         cats = self.clause_categories()
         payload = {
             "exported_at": datetime.now(TZ).isoformat(timespec="seconds"),
             "evidence_class": self.evidence_class,
             "evidence_note": (
-                "逻辑测试：所有观察值为显式测试真值，不是图像判断；候选文件为测试输入"
+                "Logical test: all observations are explicit test inputs rather than image judgments; candidate files are test fixtures."
                 if self.evidence_class == "logical_test"
-                else "真实执行记录：观察值来自外部核查，执行者在各条目标注"
+                else "Actual run record: observations come from external inspections attributed per entry."
             ),
             "task_label": self.task_label,
             "strategy": self.strategy.value,
@@ -692,7 +693,7 @@ class WorkflowSession:
             "rule_version": RULE_VERSION,
             "protocol_version": PROTOCOL_VERSION,
             "budget_rounds": self.budget_rounds,
-            "task_package": self.task_package_meta,  # 冻结任务包身份（路径/哈希/冻结信息）
+            "task_package": self.task_package_meta,  # Frozen task-package identity (path/hash/freeze metadata)
             "base_image": {"role": self.base_image.role, "path": self.base_image.path, "sha256": self.base_image.sha256},
             "comparison_basis": {"role": self.comparison_basis.role, "path": self.comparison_basis.path, "sha256": self.comparison_basis.sha256},
             "evaluation_catalog": {
@@ -700,7 +701,7 @@ class WorkflowSession:
                       "category": cats.get(cid, "added_during_run")}
                 for cid, c in self.evaluation_catalog.items()
             },
-            "evaluation_catalog_scope": "策略无关的完整任务判据；任务级成败一律按有效目录（冻结目录−任务级解除+运行中显式补充）计算",
+            "evaluation_catalog_scope": "Strategy-independent full task catalog; task-level outcomes always use the effective catalog (frozen catalog minus task-level releases plus explicit runtime additions).",
             "released_clause_ids": sorted(self._released_clause_ids),
             "catalog_version_events": self._catalog_version_events,
             "wording_refinements": self._wording_refinements,
@@ -708,7 +709,7 @@ class WorkflowSession:
             "final_endpoint": {
                 "round": self.rounds[-1].index if self.rounds else None,
                 "candidate_id": (self.rounds[-1].selection or {}).get("candidate_id") if self.rounds else None,
-                "policy": "最终已编译轮次的显式选择；无选择不沿用早轮候选",
+                "policy": "Explicit selection in the final compiled round; earlier candidates are not carried over if unselected.",
             },
             "final_keep": [c.id for c in self.task.keep],
             "stopped": self.stopped,
@@ -753,7 +754,7 @@ class WorkflowSession:
                 for d in r.decision_history
             ],
             "selection": r.selection,
-            "confirmed": list(r.confirmed),          # F：逐轮状态变更轨迹
+            "confirmed": list(r.confirmed),          # Per-round state transition trajectory (F)
             "released": list(r.released),
             "release_confirmed": r.release_confirmed,
             "advance_path": r.advance_path,
@@ -793,14 +794,13 @@ class WorkflowSession:
 # --------------------------------------------------------------- task packages
 
 def load_task_package(path: Path | str, *, source_root: Path | str | None = None, verify_archive_sources: bool = True) -> tuple[Task, dict]:
-    """载入生成前冻结的任务包JSON并构建Task（新任务进入流程的通道）。
+    """Load a pre-frozen task-package JSON file and construct a Task.
 
-    条款来源分两类，分开溯源、不虚构历史原文：
-    - archive：条款文本必须是归档文件中的连续原句；verify时在source_root下定位核验；
-    - new_instruction：本任务包起草的新人工指令；Source身份为任务包内地址，
-      不声称对应任何历史文件。
+    Clause sources are tracked under two types without fabricating historical text:
+    - archive: clause text must match an exact substring in an archived file verified under source_root;
+    - new_instruction: newly authored instruction whose Source points inside the task package.
 
-    返回 (Task, 任务包spec)。spec中的冻结信息（frozen_at/frozen_by/version）原样保留。
+    Returns (Task, task-package spec) preserving freeze metadata (frozen_at/frozen_by/version).
     """
     path = Path(path)
     spec = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -808,7 +808,7 @@ def load_task_package(path: Path | str, *, source_root: Path | str | None = None
         raise WorkflowError(f"Task package schema must be {TASK_PACKAGE_SCHEMA}: {path}")
     freeze = spec.get("freeze") or {}
     if not freeze.get("frozen_at") or not freeze.get("frozen_by"):
-        raise WorkflowError("Task package must record freeze.frozen_at and freeze.frozen_by (判据须在生成前冻结)")
+        raise WorkflowError("Task package must record freeze.frozen_at and freeze.frozen_by (criteria must be frozen before generation)")
     pkg_id = spec.get("task_label") or path.stem
 
     def _build_clause(entry: dict) -> Clause:
@@ -853,7 +853,7 @@ def load_task_package(path: Path | str, *, source_root: Path | str | None = None
         return out
 
     def _key(k):
-        # JSON对象键为"obj.attr"字符串；条款keys/dependencies可保留["obj","attr"]形式
+        # JSON object keys use "obj.attr" strings; clause keys/dependencies may use ["obj", "attr"].
         if isinstance(k, str):
             parts = k.split(".", 1)
             if len(parts) != 2 or not all(parts):
@@ -886,7 +886,7 @@ def load_task_package(path: Path | str, *, source_root: Path | str | None = None
 # --------------------------------------------------------------- summarization
 
 def _full_decision_validity(rnd: dict, decision: dict | None, *, require_latest: bool = True) -> str:
-    """离线复核判断的候选、编译、核查与判据绑定；旧记录不补造缺失版本。"""
+    """Offline audit of candidate, compile, inspection, and catalog bindings for a full decision."""
     if decision is None:
         return "no_full_decision"
     cid = decision.get("candidate_id")
@@ -936,12 +936,12 @@ def _full_decision_validity(rnd: dict, decision: dict | None, *, require_latest:
 
 
 def summarize_records(record_paths, *, evidence_scope: str = "strict", fallback_budget: int | None = None) -> dict:
-    """把多个record.json汇总为任务级结果表（任务为统计单位，任务×策略配对）。
+    """Summarize multiple record.json files into a task-level table paired by task and strategy.
 
-    H：默认strict——全部记录必须同一evidence_class，否则拒绝（正式结果用
-    evidence_scope="real_run"显式过滤；逻辑汇总用"logical_test"，单独标注）。
-    成功口径：同等预算内最终被设计者选中且full口径全部通过的候选。
-    未成功任务保留在分母；UNKNOWN不计PASS；未被选中记not_selected。
+    H: strict mode rejects mixed evidence_class inputs (use evidence_scope='real_run'
+    or 'logical_test' to filter explicitly). Task success requires an explicitly
+    selected candidate passing all full-catalog items within budget; failures stay
+    in the denominator, UNKNOWN never counts as PASS, and unselected rounds record not_selected.
     """
     all_rows = []
     for rp in record_paths:
@@ -958,7 +958,7 @@ def summarize_records(record_paths, *, evidence_scope: str = "strict", fallback_
         final_decisions = final_round.get("decisions") or {}
         final_full = final_decisions.get(f"{selected_id}[full]") if selected_id else None
         final_full_selected = bool(selected_id)
-        # 未选择时，仅保留最终轮最近full判断的分类诊断，不借此认定成功。
+        # When unselected, keep the latest full decision in the final round for diagnosis without counting success.
         if not selected_id:
             final_full = next((d for k, d in reversed(list(final_decisions.items())) if k.endswith("[full]")), None)
         validity = _full_decision_validity(final_round, final_full)
@@ -1044,9 +1044,9 @@ def summarize_records(record_paths, *, evidence_scope: str = "strict", fallback_
     summary = {
         "schema": "task-level-summary-v3",
         "evidence_scope": scope_used,
-        "evidence_note": ("strict：全部记录同一证据身份" if evidence_scope == "strict"
-                          else f"已按evidence_scope过滤：仅统计{evidence_scope}记录"),
-        "pairing_note": "统计单位为任务；同一任务的策略轨迹构成配对观测，不得按记录数当作独立任务数；策略间比较须按任务配对处理",
+        "evidence_note": ("strict: all records share the same evidence class" if evidence_scope == "strict"
+                          else f"Filtered by evidence_scope: includes only {evidence_scope} records"),
+        "pairing_note": "Statistical unit is the task; strategy trajectories on the same task are paired observations and must be compared as paired data.",
         "n_records": n,
         "unique_tasks": unique_tasks,
         "n_success": n_success,

@@ -18,12 +18,12 @@ The suffix -v2 identifies a separately generated image in a later comparison.
 
 Task and condition keys
 -----------------------
-Raw task   Standard task     Design and requested change
-甲         camellia          Camellia care package, back-panel pattern density
-乙         qinglan           Qinglan tea, mountain layout and mist continuity
-F01        plant_soap        Botanical soap, back flower and label fill
-F02        cereal_biscuit    Grain biscuits, product-name card and ribbon
-F03        city_postcard     City postcard, skyline height and orange route
+Task code   Standard task     Design and requested change
+camellia    camellia          Camellia care package, back-panel pattern density
+qinglan     qinglan           Qinglan tea, mountain layout and mist continuity
+F01         plant_soap        Botanical soap, back flower and label fill
+F02         cereal_biscuit    Grain biscuits, product-name card and ribbon
+F03         city_postcard     City postcard, skyline height and orange route
 
 basic_local_editing          Basic local editing uses the local request.
 full_preservation_checklist  The checklist includes all applicable relations.
@@ -139,7 +139,9 @@ prospective_round1_original_checks.csv 153 items for nine candidates
 biscuit_round2_checks.csv               54 items for three candidates
 
 candidate        Candidate ID from the branch table.
-task             Raw task code. Convert it to the standard name above.
+task             Standard task name (camellia, qinglan) for calibration
+                 checks, or task code (F01, F02, F03) for prospective checks.
+                 Map F01–F03 to the standard names in the table above.
 clause           Identifier for a group of related requirements.
 subrequirement   Item number within the clause, starting at 1.
 K01_initial      First independent judgment from the structural reviewer.
